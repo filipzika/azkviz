@@ -1,0 +1,33 @@
+# Po každé změně ve složce otazky/ (i po nahrání souboru přes web GitHubu)
+# přegeneruje otazky/seznam.json – seznam souborů, ze kterého hra načítá otázky.
+name: Seznam otázek
+
+on:
+  push:
+    branches: [main]
+    paths: ['otazky/**']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  seznam:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Vytvořit otazky/seznam.json
+        run: |
+          cd otazky
+          ls -1 -- *.json | grep -v '^seznam\.json$' | jq -R . | jq -s . > seznam.json
+          cat seznam.json
+
+      - name: Uložit změnu
+        run: |
+          git diff --quiet -- otazky/seznam.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add otazky/seznam.json
+          git commit -m "Aktualizace seznamu otázek"
+          git push

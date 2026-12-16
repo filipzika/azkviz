@@ -171,7 +171,7 @@
   <span class="pill" id="conn"></span>
   <button id="bUndo">↶ Zpět<kbd>Ctrl+Z</kbd></button>
   <button id="bNew">Nová hra</button>
-  <button id="bList">Správa otázek<kbd>L</kbd></button>
+  <button id="bList">Otázky<kbd>L</kbd></button>
   <button id="bSettings">Nastavení<kbd>S</kbd></button>
   <span class="pill" id="remain"></span>
 </footer>
@@ -202,21 +202,23 @@
     <div class="ng-opts">
       <label>Kdo začíná
         <select id="ngStarter"><option value="los">🎲 Losovat</option><option value="1">Tým 1</option><option value="2">Tým 2</option></select></label>
-      <label>Limit hry
+      <label>Čas na hru
         <select id="ngLimit">
-          <option value="0">bez limitu</option><option value="300">5:00</option><option value="450">7:30 (jako v TV)</option>
-          <option value="600">10:00</option><option value="900">15:00</option><option value="1200">20:00</option></select></label>
-      <label>Limit na výběr pole
+          <option value="0">∞ Neomezeně</option><option value="300">5:00</option><option value="450">7:30 (jako v TV)</option>
+          <option value="600">10:00</option><option value="900">15:00</option><option value="1200">20:00</option>
+          <option value="custom">Vlastní…</option></select></label>
+      <label>Čas na výběr pole
         <select id="ngSelect">
-          <option value="0">bez limitu</option><option value="5">5 s (jako v TV)</option><option value="10">10 s</option>
-          <option value="15">15 s</option><option value="30">30 s</option></select></label>
+          <option value="0">∞ Neomezeně</option><option value="5">5 s (jako v TV)</option><option value="10">10 s</option>
+          <option value="15">15 s</option><option value="30">30 s</option>
+          <option value="custom">Vlastní…</option></select></label>
     </div>
     <h3>Z jakých otázek vybírat?</h3>
     <div class="scroll ng-themes" id="ngThemes"></div>
     <div class="ng-sum" id="ngSum"></div>
     <label class="ng-reset"><input type="checkbox" id="ngReset"> Vrátit do hry i už použité otázky z vybraných témat a okruhů</label>
     <div class="row">
-      <button class="grey" id="ngManage">✎ Správa otázek</button>
+      <button class="grey" id="ngManage">📋 Prohlédnout otázky</button>
       <span class="grow"></span>
       <button class="ng-start" id="ngStart">▶ Začít hru</button>
     </div>
@@ -236,7 +238,7 @@
       <b>Projektor</b><span>
         <label><input type="checkbox" data-bool="sound"> zvuky</label>
         <label><input type="checkbox" data-bool="showQ"> zobrazovat znění otázky</label></span>
-      <b>Otázky</b><span>Témata a okruhy se vybírají při <b>Nové hře</b>. &nbsp; <button class="btn" id="bManage2">✎ Správa otázek</button></span>
+      <b>Otázky</b><span>Témata a okruhy se vybírají při <b>Nové hře</b>. &nbsp; <button class="btn" id="bManage2">📋 Prohlédnout otázky</button></span>
       <b>Použité otázky</b><span><span id="sStat"></span> &nbsp; <button class="btn red" id="bResetUsed">Obnovit všechny otázky</button></span>
     </div>
   </div>
@@ -371,11 +373,8 @@ function drawTimer() {
   $('bTimer').innerHTML = timer.running ? '⏸ Pauza<kbd>T</kbd>' : '▶ Start<kbd>T</kbd>';
   if (timer.running && left <= 0) {
     timer.running = false; timer.remaining = 0;
-    if (round.phase === 'select') {
-      // bod 9: tým nevybral pole včas → právo tahu má soupeř
-      game.turn = other(game.turn); round.team = game.turn; round.lot = false;
-      phaseTimer();
-    }
+    // vypršel čas (i na výběr pole) – jen zazní signál, tým se nepřepíná;
+    // moderátor případně přepne tah sám (Mezerník)
     sync('buzz');
   }
 }
@@ -476,8 +475,10 @@ function finish(owner) {
   const before = result().winner;
   game.owner[round.cell] = owner;
   const cell = round.cell;
-  // kdo získá pole, předává tah soupeři; u černého pole se tahy prostě střídají
-  game.turn = owner === 1 || owner === 2 ? other(owner) : other(round.team);
+  // kdo získá pole, předává tah soupeři; když druhý tým odpoví špatně, vybírá tým,
+  // který měl otázku původně; jinak se u černého pole tahy prostě střídají
+  game.turn = owner === 1 || owner === 2 ? other(owner)
+    : round.phase === 'steal' ? round.team : other(round.team);
   timerClear(); showAnsProj = false;
   const { winner } = result();
   board.pop(cell);
@@ -681,15 +682,29 @@ const openManager = () => Spravce.open();
 
 // ===================== NOVÁ HRA =====================
 let ngOff = {};
+// vybere hodnotu v nabídce času; chybí-li, přidá ji (před „Vlastní…“)
+function addTimeOption(s, v) {
+  if (![...s.options].some(o => o.value === String(v)))
+    s.add(new Option(s.id === 'ngLimit' ? fmt(v * 1000) : `${v} s`, v), s.querySelector('[value="custom"]'));
+  s.value = String(v);
+}
+for (const id of ['ngLimit', 'ngSelect']) {
+  const s = $(id);
+  s.onchange = () => {
+    if (s.value !== 'custom') { s.dataset.prev = s.value; return; }
+    const game = id === 'ngLimit';
+    const raw = prompt(game ? 'Čas na hru v minutách (např. 12 nebo 6,5):' : 'Čas na výběr pole v sekundách:', '');
+    const n = parseFloat(String(raw ?? '').replace(',', '.'));
+    if (!(n > 0)) { s.value = s.dataset.prev || '0'; return; }
+    addTimeOption(s, Math.round(game ? n * 60 : n));
+    s.dataset.prev = s.value;
+  };
+}
 function newGame() {
   ngOff = { ...settings.off };
   for (const t of [1, 2]) { $('ngn' + t).value = game['n' + t]; $('ngc' + t).value = game['c' + t]; }
   // naposledy zvolené hodnoty (pokud nejsou v nabídce, přidají se)
-  const setSel = (id, v) => {
-    const s = $(id);
-    if (![...s.options].some(o => o.value === String(v))) s.add(new Option(id === 'ngLimit' ? fmt(v * 1000) : `${v} s`, v));
-    s.value = String(v);
-  };
+  const setSel = (id, v) => { addTimeOption($(id), +v || 0); $(id).dataset.prev = $(id).value; };
   $('ngStarter').value = settings.starter || 'los';
   setSel('ngLimit', settings.gameLimit);
   setSel('ngSelect', settings.tSelect);
@@ -729,7 +744,7 @@ function ngSummary() {
   const warn = n < 28 || y < 3 || offline;
   $('ngSum').innerHTML = `Ve hře bude <b>${n}</b> běžných a <b>${y}</b> ANO / NE otázek.` +
     (n < 28 || y < 3 ? ` ⚠ Na celou desku (28 polí) se hodí aspoň 28 běžných a pár ANO / NE otázek.` : '') +
-    (offline ? `<br>⚠ Server neběží – otázky jsou kopie z minula. Aktuální otázky ze složky otazky/ načte hra spuštěná přes <b>spustit.bat</b>.` : '');
+    (offline ? `<br>⚠ Otázky se teď nepodařilo načíst – používám kopii z minula. Aktuální otázky načte hra otevřená na GitHub Pages.` : '');
   $('ngSum').classList.toggle('warn', warn);
   $('ngStart').disabled = n === 0;
 }
@@ -739,8 +754,8 @@ $('ngStart').onclick = () => {
   history.push(JSON.stringify({ game, round: { phase: 'select', cell: -1, q: null, team: game.turn } }));
   settings.off = Object.fromEntries(Object.entries(ngOff).filter(([, v]) => v));
   settings.starter = $('ngStarter').value;
-  settings.gameLimit = +$('ngLimit').value;
-  settings.tSelect = +$('ngSelect').value;
+  settings.gameLimit = +$('ngLimit').value || 0;
+  settings.tSelect = +$('ngSelect').value || 0;
   store(LS.settings, settings);
   if ($('ngReset').checked) {
     for (const q of [...pool('otazka'), ...pool('anone')]) delete used[q.id];

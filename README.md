@@ -1,7 +1,7 @@
 # Hexkvíz
 
 Vědomostní hra pro dva týmy na trojúhelníkové desce z 28 hexagonů, inspirovaná formátem AZ-kvízu.
-Běží lokálně v prohlížeči. K ukládání otázek do souborů (a na GitHub) potřebuje Python.
+Běží v prohlížeči, nic se neinstaluje.
 
 Hra má **dvě okna**:
 
@@ -12,27 +12,13 @@ Hra má **dvě okna**:
 
 ## Spuštění
 
-1. Spusť **`spustit.bat`** (dvojklikem). Otevře se okno serveru a v prohlížeči hra
-   na `http://localhost:8765`. Okno serveru nech během hry otevřené.
+1. Otevři **https://filipzika.github.io/azkviz/** (nejlépe Chrome nebo Edge).
 2. Klikni na **📽 Otevřít projektor** (nebo klávesa `P`).
 3. Nové okno přetáhni na projektor a stiskni v něm `F` (nebo dvojklik) – celá obrazovka.
 4. Dole u moderátora musí svítit **✓ Projektor připojen**.
 
-> Pokud prohlížeč okno zablokuje, povol vyskakovací okna. Server potřebuje
-> [Python](https://www.python.org/downloads/) (místo `spustit.bat` lze i `python server.py`).
-
-### Bez instalace – GitHub Pages
-
-Hra běží i na **https://filipzika.github.io/azkviz/** – stačí otevřít v prohlížeči, nic se
-nespouští. Otázky načte ze složky `otazky/` na GitHubu, ale **jen pro čtení**: přidávat,
-upravovat a importovat otázky jde jen ve hře spuštěné přes `spustit.bat`. Po pushi se změny
-na Pages objeví zhruba do minuty.
-
-| Spuštění | Hrát | Upravovat a importovat otázky |
-|---|---|---|
-| `spustit.bat` | ✔ | ✔ (uloží se do souborů a na GitHub) |
-| GitHub Pages | ✔ | ✘ jen čtení |
-| dvojklik na `index.html` | ✔ (kopie otázek z posledního spuštění) | ✘ |
+> Pokud prohlížeč okno zablokuje, povol vyskakovací okna. Prohlížeč si pamatuje poslední
+> načtené otázky, takže hra jde v nouzi otevřít i dvojklikem na `index.html` bez internetu.
 
 Zvuky hraje okno projektoru – prohlížeč je povolí až po prvním kliknutí do toho okna.
 
@@ -43,9 +29,10 @@ Podle herního řádu AZ-kvízu (body 7–11 a 21):
 - O tom, kdo začíná, rozhoduje **los** (nebo ho zvolíš v dialogu Nová hra).
 - Tým na tahu si vybere číslo pole, moderátor na něj klikne.
 - **Kdo získá pole, předává tah soupeři** – další pole vybírá vždy tým, který pole nezískal.
-  Když pole zčerná, tahy se prostě střídají.
-- **Limit na výběr pole** (v TV 5 s): kdo nevybere včas, ztrácí tah – právo volby má soupeř.
-  Odpočet běží od druhého tahu, první výběr hry je bez limitu.
+  Když druhý tým odpoví špatně (pole zčerná), vybírá znovu tým, který měl otázku původně.
+  Když pole zčerná po špatné odpovědi bez druhého týmu, tahy se prostě střídají.
+- **Čas na výběr pole** (v TV 5 s): po vypršení jen zazní signál, tah se sám nepřepíná –
+  případně ho přepneš Mezerníkem. Odpočet běží od druhého tahu, první výběr hry je bez limitu.
 - **Prázdné pole** → běžná otázka.
   - **Správně** (`1`) → pole získá tým na tahu.
   - **Špatně** (`2`) → soupeř odpovídat nechce, pole zčerná.
@@ -54,12 +41,12 @@ Podle herního řádu AZ-kvízu (body 7–11 a 21):
     (Šanci pro soupeře lze vypnout v nastavení, pak tlačítko 3 zmizí.)
 - **Černé pole** → otázka ANO / NE. Správně → pole získá tým na tahu, špatně → získá ho soupeř.
 - Vyhrává tým, jehož souvislá řada polí spojí **všechny tři strany** trojúhelníku.
-- **Limit hry** (v TV 7:30) se spustí výběrem prvního pole. Po vypršení se rozečtená otázka
+- **Čas na hru** (v TV 7:30) se spustí výběrem prvního pole. Po vypršení se rozečtená otázka
   dohraje (včetně šance pro soupeře) a vyhrává tým s **více poli**. Při shodě následuje
   **rozstřel ANO / NE**: odpovídá tým, který dřív zmáčkne (bzučák, zvednutá ruka…); správně → vyhrává,
   špatně → vyhrává soupeř. Když nezmáčkne nikdo, prohrává tým, který by volil další pole.
 
-Limit hry, limit na výběr pole a kdo začíná se volí v dialogu **Nová hra**.
+Čas na hru, čas na výběr pole (obojí i **∞ neomezeně** nebo vlastní hodnota) a kdo začíná se volí v dialogu **Nová hra**.
 
 ## Ovládání moderátora
 
@@ -77,65 +64,52 @@ Limit hry, limit na výběr pole a kdo začíná se volí v dialogu **Nová hra*
 | `Esc` | zrušit výběr pole |
 | `Mezerník` | přepnout tým na tahu |
 | `Ctrl + Z` | zpět |
-| `L` | správa otázek |
+| `L` | přehled otázek |
 | `S` | nastavení |
 | `P` | otevřít projektor |
-
-**Otázky se neopakují** – každá otevřená otázka se označí jako použitá a nevrátí se ani v další hře.
-Obnovit je lze v Nastavení → *Obnovit všechny otázky*.
 
 ## Nová hra a výběr otázek
 
 Při spuštění (a po kliknutí na **Nová hra**) se otevře dialog, kde nastavíš jména a barvy týmů,
-kdo začíná (los), **limit hry** a **limit na výběr pole** (obojí lze i bez limitu)
+kdo začíná (los), **čas na hru** a **čas na výběr pole** (obojí i neomezeně nebo vlastní)
 a vybereš, **ze kterých témat a okruhů** se budou otázky losovat. Kliknutím na okruh
 (např. *Myš*) ho vypneš / zapneš. Dialog ukazuje, kolik volných otázek bude ve hře, a umí
 vrátit do hry už použité otázky z vybraných témat.
 
-## Správa otázek
+## Otázky
 
-Tlačítko **Správa otázek** (`L`) – otázky jsou rozdělené do **témat** (např. *Počítačové periferie*),
-každá otázka má **okruh** (Monitor, Myš…) a **typ**:
+Každé **téma je jeden soubor** `.json` ve složce [`otazky/`](otazky/). Ve hře se témata a okruhy
+vybírají v dialogu **Nová hra**, tlačítko **Otázky** (`L`) je ukáže v přehledu (hledání, filtry,
+vracení použitých otázek do hry ↺).
 
-- **Běžná** – pro prázdná pole,
-- **ANO / NE** – pro černá pole, odpověď musí začínat slovem ANO nebo NE.
+### Jak přidat nové téma
 
-Ve správě můžeš:
+1. Připrav soubor, např. `chemie.json`:
 
-- přidávat, upravovat (✎) a mazat (🗑) otázky, přesunout otázku do jiného tématu,
-- vytvářet, přejmenovávat a mazat témata,
-- hromadně vložit otázky, jedna na řádek: `Okruh | Otázka | Odpověď`,
-- hledat a filtrovat podle typu, okruhu a stavu, vracet použité otázky do hry (↺),
-- **Import** – každý importovaný soubor `.json` se uloží jako **nové téma = nový soubor**
-  ve složce `otazky/` (lze vybrat víc souborů najednou),
-- **Export** tématu nebo všech témat do `.json` (záloha, sdílení s kolegy).
+   ```json
+   {
+     "name": "Chemie",
+     "questions": [
+       { "cat": "Prvky", "q": "Jakou značku má zlato?", "a": "Au" },
+       { "cat": "Prvky", "q": "Je vodík nejlehčí prvek?", "a": "ANO" }
+     ]
+   }
+   ```
 
-### Kde jsou otázky uložené
+   - `name` – název tématu ve hře, `cat` – okruh (lze vynechat), `q` – otázka, `a` – odpověď,
+   - otázka s odpovědí začínající **ANO** nebo **NE** se použije na **černá pole**,
+   - volitelně jde u otázky uvést `"id"` a `"type": "otazka"` / `"anone"`.
+2. Na GitHubu otevři složku **otazky** → **Add file → Upload files** → nahraj soubor → **Commit changes**.
+3. Do minuty se téma objeví ve hře (obnov stránku, případně Ctrl + F5).
 
-Každé téma je jeden soubor ve složce [`otazky/`](otazky/), např. `otazky/periferie.json`:
+Upravit nebo smazat téma = upravit / smazat jeho soubor na GitHubu (ikona tužky / koše).
+Soubor `otazky/seznam.json` udržuje sám GitHub (Action *Seznam otázek*), neupravuj ho.
 
-```json
-{
-  "id": "periferie",
-  "name": "Počítačové periferie",
-  "questions": [
-    { "id": "s1-0", "type": "otazka", "cat": "Obecně", "q": "Znění otázky", "a": "Odpověď" },
-    { "id": "yn-0", "type": "anone",  "cat": "Monitor", "q": "Otázka ANO / NE?", "a": "ANO" }
-  ]
-}
-```
+> Pozor na platný JSON: uvozovky `"`, čárky mezi otázkami, za poslední otázkou čárka není.
+> Soubor s chybou hra přeskočí a v přehledu otázek napíše, který to je.
 
-Každou změnu (import, úprava, smazání) zapíše server do souborů, **sám ji commitne a pošle
-na GitHub** (`git push`) – změny během pár sekund se spojí do jednoho commitu. Stav ukládání
-ukazuje lišta nahoře ve Správě otázek. Když push selže (třeba bez internetu), změna zůstane
-uložená lokálně v gitu a odešle se s další změnou, případně ručně přes `git push`.
-
-Soubor `otazky/seznam.json` je seznam souborů s otázkami pro GitHub Pages – server ho udržuje sám.
-Server při spuštění stáhne změny z GitHubu (`git pull`), takže otázky přidané jinde nepřepíše.
-Na jiném počítači stačí repozitář naklonovat a spustit `spustit.bat`.
-Soubory v `otazky/` jde upravovat i ručně – po uložení klikni ve Správě otázek na **⟳ Načíst znovu**.
-
-Seznam použitých otázek a nastavení si pamatuje prohlížeč (localStorage).
+**Otázky se neopakují** – použité otázky si pamatuje prohlížeč. Vrátit je jde v přehledu
+otázek (↺), v dialogu Nová hra, nebo v Nastavení → *Obnovit všechny otázky*.
 
 ## Nastavení
 
@@ -147,11 +121,9 @@ zvuky a zobrazení znění otázky na projektoru.
 ```
 index.html        moderátor
 projektor.html    projektor
-spustit.bat       spuštění hry (server + prohlížeč)
-server.py         lokální server: hra, soubory otázek, commit a push na GitHub
 otazky/           otázky – každé téma jeden .json soubor
-js/databaze.js    databáze otázek (čtení a zápis přes server, import/export)
-js/spravce.js     okno Správa otázek
+js/databaze.js    načítání otázek ze složky otazky/
+js/spravce.js     okno Otázky (přehled)
 js/deska.js       deska, výpočet výhry, vykreslení
 css/              styly
 stare-verze/      předchozí jednookenní verze hry
