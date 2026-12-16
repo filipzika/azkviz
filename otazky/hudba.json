@@ -1,0 +1,706 @@
+{
+  "id": "hudba",
+  "name": "Hudba",
+  "questions": [
+    {
+      "id": "hud-kl-0",
+      "type": "otazka",
+      "cat": "Klasická hudba",
+      "q": "Kdo složil cyklus symfonických básní Má vlast?",
+      "a": "Bedřich Smetana"
+    },
+    {
+      "id": "hud-kl-1",
+      "type": "otazka",
+      "cat": "Klasická hudba",
+      "q": "Jak se jmenuje nejznámější část Mé vlasti, věnovaná řece?",
+      "a": "Vltava"
+    },
+    {
+      "id": "hud-kl-2",
+      "type": "otazka",
+      "cat": "Klasická hudba",
+      "q": "Která Dvořákova symfonie má podtitul Z Nového světa?",
+      "a": "9. symfonie"
+    },
+    {
+      "id": "hud-kl-3",
+      "type": "otazka",
+      "cat": "Klasická hudba",
+      "q": "Kdo složil operu Rusalka?",
+      "a": "Antonín Dvořák"
+    },
+    {
+      "id": "hud-kl-4",
+      "type": "otazka",
+      "cat": "Klasická hudba",
+      "q": "Jak se jmenuje Smetanova opera o Jeníkovi a Mařence?",
+      "a": "Prodaná nevěsta"
+    },
+    {
+      "id": "hud-kl-5",
+      "type": "otazka",
+      "cat": "Klasická hudba",
+      "q": "Kdo složil Čtvero ročních období?",
+      "a": "Antonio Vivaldi"
+    },
+    {
+      "id": "hud-kl-6",
+      "type": "otazka",
+      "cat": "Klasická hudba",
+      "q": "Která Beethovenova symfonie obsahuje Ódu na radost?",
+      "a": "9. symfonie"
+    },
+    {
+      "id": "hud-kl-7",
+      "type": "otazka",
+      "cat": "Klasická hudba",
+      "q": "Hymnou které organizace je Óda na radost?",
+      "a": "Evropské unie"
+    },
+    {
+      "id": "hud-kl-8",
+      "type": "otazka",
+      "cat": "Klasická hudba",
+      "q": "Kdo složil Malou noční hudbu?",
+      "a": "Wolfgang Amadeus Mozart"
+    },
+    {
+      "id": "hud-kl-9",
+      "type": "otazka",
+      "cat": "Klasická hudba",
+      "q": "Ve kterém městě měla premiéru Mozartova opera Don Giovanni?",
+      "a": "V Praze (Stavovské divadlo, 1787)"
+    },
+    {
+      "id": "hud-kl-10",
+      "type": "otazka",
+      "cat": "Klasická hudba",
+      "q": "Kdo složil balet Labutí jezero?",
+      "a": "Petr Iljič Čajkovskij"
+    },
+    {
+      "id": "hud-kl-11",
+      "type": "otazka",
+      "cat": "Klasická hudba",
+      "q": "Do kterého hudebního období patří Johann Sebastian Bach?",
+      "a": "Baroko"
+    },
+    {
+      "id": "hud-kl-12",
+      "type": "otazka",
+      "cat": "Klasická hudba",
+      "q": "Kdo složil Bolero?",
+      "a": "Maurice Ravel"
+    },
+    {
+      "id": "hud-kl-13",
+      "type": "otazka",
+      "cat": "Klasická hudba",
+      "q": "Který moravský skladatel složil operu Její pastorkyňa a Sinfoniettu?",
+      "a": "Leoš Janáček"
+    },
+    {
+      "id": "hud-kl-14",
+      "type": "otazka",
+      "cat": "Klasická hudba",
+      "q": "Kolik symfonií složil Ludwig van Beethoven?",
+      "a": "9"
+    },
+    {
+      "id": "hud-kl-15",
+      "type": "otazka",
+      "cat": "Klasická hudba",
+      "q": "Kdo složil operu Carmen?",
+      "a": "Georges Bizet"
+    },
+    {
+      "id": "hud-kl-yn0",
+      "type": "anone",
+      "cat": "Klasická hudba",
+      "q": "Narodil se Mozart v Salcburku?",
+      "a": "ANO"
+    },
+    {
+      "id": "hud-kl-yn1",
+      "type": "anone",
+      "cat": "Klasická hudba",
+      "q": "Složil Antonio Vivaldi Mou vlast?",
+      "a": "NE – Bedřich Smetana"
+    },
+    {
+      "id": "hud-kl-yn2",
+      "type": "anone",
+      "cat": "Klasická hudba",
+      "q": "Je Labutí jezero balet?",
+      "a": "ANO"
+    },
+    {
+      "id": "hud-kl-yn3",
+      "type": "anone",
+      "cat": "Klasická hudba",
+      "q": "Složil Malou noční hudbu Johann Sebastian Bach?",
+      "a": "NE – W. A. Mozart"
+    },
+    {
+      "id": "hud-cz-0",
+      "type": "otazka",
+      "cat": "Česká populární hudba",
+      "q": "Jak se jmenuje anketa popularity, kterou Karel Gott vyhrál víc než čtyřicetkrát?",
+      "a": "Zlatý slavík"
+    },
+    {
+      "id": "hud-cz-1",
+      "type": "otazka",
+      "cat": "Česká populární hudba",
+      "q": "Kdo je zakladatelem a frontmanem kapely Olympic?",
+      "a": "Petr Janda"
+    },
+    {
+      "id": "hud-cz-2",
+      "type": "otazka",
+      "cat": "Česká populární hudba",
+      "q": "Kdo je zpěvákem kapely Chinaski?",
+      "a": "Michal Malátný"
+    },
+    {
+      "id": "hud-cz-3",
+      "type": "otazka",
+      "cat": "Česká populární hudba",
+      "q": "Jak se jmenovala kapela Michala Prokopa?",
+      "a": "Framus Five"
+    },
+    {
+      "id": "hud-cz-4",
+      "type": "otazka",
+      "cat": "Česká populární hudba",
+      "q": "Proces se kterou undergroundovou kapelou přispěl ke vzniku Charty 77?",
+      "a": "The Plastic People of the Universe"
+    },
+    {
+      "id": "hud-cz-5",
+      "type": "otazka",
+      "cat": "Česká populární hudba",
+      "q": "Která zpěvačka nazpívala v roce 1968 Modlitbu pro Martu?",
+      "a": "Marta Kubišová"
+    },
+    {
+      "id": "hud-cz-6",
+      "type": "otazka",
+      "cat": "Česká populární hudba",
+      "q": "Ve kterém městě se koná metalový festival Masters of Rock?",
+      "a": "Ve Vizovicích"
+    },
+    {
+      "id": "hud-cz-7",
+      "type": "otazka",
+      "cat": "Česká populární hudba",
+      "q": "Kdo je zpěvák a bubeník skupiny Lucie?",
+      "a": "David Koller"
+    },
+    {
+      "id": "hud-cz-8",
+      "type": "otazka",
+      "cat": "Česká populární hudba",
+      "q": "Ze kterého města pochází písničkář Jaromír Nohavica?",
+      "a": "Z Ostravy"
+    },
+    {
+      "id": "hud-cz-9",
+      "type": "otazka",
+      "cat": "Česká populární hudba",
+      "q": "Ze kterého města pochází kapela Kabát?",
+      "a": "Z Teplic"
+    },
+    {
+      "id": "hud-cz-10",
+      "type": "otazka",
+      "cat": "Česká populární hudba",
+      "q": "Kdo založili divadlo Semafor?",
+      "a": "Jiří Suchý a Jiří Šlitr"
+    },
+    {
+      "id": "hud-cz-11",
+      "type": "otazka",
+      "cat": "Česká populární hudba",
+      "q": "Kdo je frontmanem kapely Žlutý pes?",
+      "a": "Ondřej Hejma"
+    },
+    {
+      "id": "hud-cz-12",
+      "type": "otazka",
+      "cat": "Česká populární hudba",
+      "q": "Jak se jmenuje nejznámější album Karla Kryla z roku 1969?",
+      "a": "Bratříčku, zavírej vrátka"
+    },
+    {
+      "id": "hud-cz-13",
+      "type": "otazka",
+      "cat": "Česká populární hudba",
+      "q": "Který zpěvák nazpíval píseň Lady Carneval?",
+      "a": "Karel Gott"
+    },
+    {
+      "id": "hud-cz-14",
+      "type": "otazka",
+      "cat": "Česká populární hudba",
+      "q": "Jak se jmenuje česká hudební cena, obdoba amerických Grammy?",
+      "a": "Anděl (Ceny Anděl)"
+    },
+    {
+      "id": "hud-cz-15",
+      "type": "otazka",
+      "cat": "Česká populární hudba",
+      "q": "Kdo složil hudbu k muzikálu Dracula a ke Včelce Máje?",
+      "a": "Karel Svoboda"
+    },
+    {
+      "id": "hud-cz-yn0",
+      "type": "anone",
+      "cat": "Česká populární hudba",
+      "q": "Je Petr Janda frontmanem kapely Olympic?",
+      "a": "ANO"
+    },
+    {
+      "id": "hud-cz-yn1",
+      "type": "anone",
+      "cat": "Česká populární hudba",
+      "q": "Pochází kapela Kabát z Brna?",
+      "a": "NE – z Teplic"
+    },
+    {
+      "id": "hud-cz-yn2",
+      "type": "anone",
+      "cat": "Česká populární hudba",
+      "q": "Emigroval Waldemar Matuška do USA?",
+      "a": "ANO"
+    },
+    {
+      "id": "hud-cz-yn3",
+      "type": "anone",
+      "cat": "Česká populární hudba",
+      "q": "Byla Marta Kubišová za normalizace zakázaná?",
+      "a": "ANO"
+    },
+    {
+      "id": "hud-sv-0",
+      "type": "otazka",
+      "cat": "Světová populární hudba",
+      "q": "Komu se přezdívá Král popu?",
+      "a": "Michael Jackson"
+    },
+    {
+      "id": "hud-sv-1",
+      "type": "otazka",
+      "cat": "Světová populární hudba",
+      "q": "Jak se jmenuje nejprodávanější album všech dob?",
+      "a": "Thriller (Michael Jackson)"
+    },
+    {
+      "id": "hud-sv-2",
+      "type": "otazka",
+      "cat": "Světová populární hudba",
+      "q": "Ze kterého města pocházeli Beatles?",
+      "a": "Z Liverpoolu"
+    },
+    {
+      "id": "hud-sv-3",
+      "type": "otazka",
+      "cat": "Světová populární hudba",
+      "q": "Kolik členů měli Beatles?",
+      "a": "4"
+    },
+    {
+      "id": "hud-sv-4",
+      "type": "otazka",
+      "cat": "Světová populární hudba",
+      "q": "Kdo byl zpěvákem skupiny Queen?",
+      "a": "Freddie Mercury"
+    },
+    {
+      "id": "hud-sv-5",
+      "type": "otazka",
+      "cat": "Světová populární hudba",
+      "q": "Která píseň skupiny Queen má uprostřed operní část?",
+      "a": "Bohemian Rhapsody"
+    },
+    {
+      "id": "hud-sv-6",
+      "type": "otazka",
+      "cat": "Světová populární hudba",
+      "q": "Komu se přezdívá Král rokenrolu?",
+      "a": "Elvis Presley"
+    },
+    {
+      "id": "hud-sv-7",
+      "type": "otazka",
+      "cat": "Světová populární hudba",
+      "q": "Která švédská skupina vyhrála Eurovizi v roce 1974?",
+      "a": "ABBA"
+    },
+    {
+      "id": "hud-sv-8",
+      "type": "otazka",
+      "cat": "Světová populární hudba",
+      "q": "Se kterou písní vyhrála ABBA Eurovizi?",
+      "a": "Waterloo"
+    },
+    {
+      "id": "hud-sv-9",
+      "type": "otazka",
+      "cat": "Světová populární hudba",
+      "q": "Kdo byl zpěvákem skupiny Nirvana?",
+      "a": "Kurt Cobain"
+    },
+    {
+      "id": "hud-sv-10",
+      "type": "otazka",
+      "cat": "Světová populární hudba",
+      "q": "Ze kterého amerického města pochází hudební styl grunge?",
+      "a": "Ze Seattlu"
+    },
+    {
+      "id": "hud-sv-11",
+      "type": "otazka",
+      "cat": "Světová populární hudba",
+      "q": "Kdo je frontmanem skupiny The Rolling Stones?",
+      "a": "Mick Jagger"
+    },
+    {
+      "id": "hud-sv-12",
+      "type": "otazka",
+      "cat": "Světová populární hudba",
+      "q": "Jak se jmenovalo rekordní turné Taylor Swift z let 2023–2024?",
+      "a": "The Eras Tour"
+    },
+    {
+      "id": "hud-sv-13",
+      "type": "otazka",
+      "cat": "Světová populární hudba",
+      "q": "Jak se jmenuje nejprestižnější americká hudební cena?",
+      "a": "Grammy"
+    },
+    {
+      "id": "hud-sv-14",
+      "type": "otazka",
+      "cat": "Světová populární hudba",
+      "q": "Jak se jmenuje legendární hudební festival z roku 1969?",
+      "a": "Woodstock"
+    },
+    {
+      "id": "hud-sv-15",
+      "type": "otazka",
+      "cat": "Světová populární hudba",
+      "q": "Ze které země pochází skupina BTS?",
+      "a": "Z Jižní Koreje"
+    },
+    {
+      "id": "hud-sv-yn0",
+      "type": "anone",
+      "cat": "Světová populární hudba",
+      "q": "Byl Freddie Mercury zpěvákem Rolling Stones?",
+      "a": "NE – skupiny Queen"
+    },
+    {
+      "id": "hud-sv-yn1",
+      "type": "anone",
+      "cat": "Světová populární hudba",
+      "q": "Pochází skupina AC/DC z Austrálie?",
+      "a": "ANO"
+    },
+    {
+      "id": "hud-sv-yn2",
+      "type": "anone",
+      "cat": "Světová populární hudba",
+      "q": "Byl Elvis Presley Brit?",
+      "a": "NE – byl Američan"
+    },
+    {
+      "id": "hud-sv-yn3",
+      "type": "anone",
+      "cat": "Světová populární hudba",
+      "q": "Je Ed Sheeran Američan?",
+      "a": "NE – je Brit"
+    },
+    {
+      "id": "hud-te-0",
+      "type": "otazka",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Kolik linek má notová osnova?",
+      "a": "5"
+    },
+    {
+      "id": "hud-te-1",
+      "type": "otazka",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Jak se jmenuje klíč, kterým se zapisují vyšší tóny?",
+      "a": "Houslový klíč"
+    },
+    {
+      "id": "hud-te-2",
+      "type": "otazka",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Kolik půltónů má oktáva?",
+      "a": "12"
+    },
+    {
+      "id": "hud-te-3",
+      "type": "otazka",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Jaké tóny tvoří stupnici C dur?",
+      "a": "c, d, e, f, g, a, h"
+    },
+    {
+      "id": "hud-te-4",
+      "type": "otazka",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Kolik strun má klasická kytara?",
+      "a": "6"
+    },
+    {
+      "id": "hud-te-5",
+      "type": "otazka",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Do jaké skupiny nástrojů patří trubka?",
+      "a": "Žesťové nástroje"
+    },
+    {
+      "id": "hud-te-6",
+      "type": "otazka",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Kolik kláves má klavír?",
+      "a": "88"
+    },
+    {
+      "id": "hud-te-7",
+      "type": "otazka",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Který smyčcový nástroj je v orchestru největší?",
+      "a": "Kontrabas"
+    },
+    {
+      "id": "hud-te-8",
+      "type": "otazka",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Jak se nazývá souzvuk tří a více tónů?",
+      "a": "Akord"
+    },
+    {
+      "id": "hud-te-9",
+      "type": "otazka",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Kdo řídí orchestr?",
+      "a": "Dirigent"
+    },
+    {
+      "id": "hud-te-10",
+      "type": "otazka",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Jak se nazývá rychlost, kterou se skladba hraje?",
+      "a": "Tempo"
+    },
+    {
+      "id": "hud-te-11",
+      "type": "otazka",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Které italské slovo v notách znamená „hraj silně“?",
+      "a": "Forte (f)"
+    },
+    {
+      "id": "hud-te-12",
+      "type": "otazka",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Jakou frekvenci má komorní a?",
+      "a": "440 Hz"
+    },
+    {
+      "id": "hud-te-13",
+      "type": "otazka",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Jak se nazývá skladba pro dva zpěváky nebo nástroje?",
+      "a": "Duet (duo)"
+    },
+    {
+      "id": "hud-te-14",
+      "type": "otazka",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Jak se jmenuje nástroj s píšťalami, který najdeme v kostelech?",
+      "a": "Varhany"
+    },
+    {
+      "id": "hud-te-15",
+      "type": "otazka",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Jakým slovem se v hudbě označuje opakování části skladby?",
+      "a": "Repetice"
+    },
+    {
+      "id": "hud-te-yn0",
+      "type": "anone",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Je violoncello větší než housle?",
+      "a": "ANO"
+    },
+    {
+      "id": "hud-te-yn1",
+      "type": "anone",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Patří saxofon mezi dřevěné dechové nástroje, i když je z kovu?",
+      "a": "ANO"
+    },
+    {
+      "id": "hud-te-yn2",
+      "type": "anone",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Znamená v notách „piano“ hrát silně?",
+      "a": "NE – hrát slabě"
+    },
+    {
+      "id": "hud-te-yn3",
+      "type": "anone",
+      "cat": "Hudební teorie a nástroje",
+      "q": "Trvá celá nota déle než půlová?",
+      "a": "ANO"
+    },
+    {
+      "id": "hud-fh-0",
+      "type": "otazka",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Kdo složil hudbu k filmové trilogii Pán prstenů?",
+      "a": "Howard Shore"
+    },
+    {
+      "id": "hud-fh-1",
+      "type": "otazka",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Kdo složil hudbu k filmům Počátek a Interstellar?",
+      "a": "Hans Zimmer"
+    },
+    {
+      "id": "hud-fh-2",
+      "type": "otazka",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Jak se jmenuje píseň Céline Dion z filmu Titanic?",
+      "a": "My Heart Will Go On"
+    },
+    {
+      "id": "hud-fh-3",
+      "type": "otazka",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Kdo složil hudbu k prvním filmům o Harrym Potterovi?",
+      "a": "John Williams"
+    },
+    {
+      "id": "hud-fh-4",
+      "type": "otazka",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Kdo složil hudbu k westernu Hodný, zlý a ošklivý?",
+      "a": "Ennio Morricone"
+    },
+    {
+      "id": "hud-fh-5",
+      "type": "otazka",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Kdo nazpíval titulní píseň k bondovce Skyfall?",
+      "a": "Adele"
+    },
+    {
+      "id": "hud-fh-6",
+      "type": "otazka",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Jak se jmenuje film z roku 2018 o skupině Queen?",
+      "a": "Bohemian Rhapsody"
+    },
+    {
+      "id": "hud-fh-7",
+      "type": "otazka",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Který český režisér natočil film Amadeus o Mozartovi?",
+      "a": "Miloš Forman"
+    },
+    {
+      "id": "hud-fh-8",
+      "type": "otazka",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Pod jakou přezdívkou složil Daniel Rosenfeld hudbu k Minecraftu?",
+      "a": "C418"
+    },
+    {
+      "id": "hud-fh-9",
+      "type": "otazka",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Jak se jmenuje rytmická VR hra českého studia, ve které se mečem sekají kostky?",
+      "a": "Beat Saber"
+    },
+    {
+      "id": "hud-fh-10",
+      "type": "otazka",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Jak se jmenuje muzikál podle románu Victora Huga o Jeanu Valjeanovi?",
+      "a": "Bídníci (Les Misérables)"
+    },
+    {
+      "id": "hud-fh-11",
+      "type": "otazka",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Kdo složil hudbu k muzikálu Fantom opery?",
+      "a": "Andrew Lloyd Webber"
+    },
+    {
+      "id": "hud-fh-12",
+      "type": "otazka",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Jak se jmenuje oscarová píseň z Ledového království?",
+      "a": "Let It Go (česky Najednou)"
+    },
+    {
+      "id": "hud-fh-13",
+      "type": "otazka",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Jak se nazývá hudba, která ve filmu provází děj a není slyšet postavami?",
+      "a": "Filmová hudba (soundtrack, score)"
+    },
+    {
+      "id": "hud-fh-14",
+      "type": "otazka",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Který film z roku 2022 natočil Baz Luhrmann o Králi rokenrolu?",
+      "a": "Elvis"
+    },
+    {
+      "id": "hud-fh-15",
+      "type": "otazka",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Jak se jmenuje série rytmických her s plastovou kytarou jako ovladačem?",
+      "a": "Guitar Hero"
+    },
+    {
+      "id": "hud-fh-yn0",
+      "type": "anone",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Složil hudbu ke Star Wars John Williams?",
+      "a": "ANO"
+    },
+    {
+      "id": "hud-fh-yn1",
+      "type": "anone",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Je Beat Saber hra českého studia?",
+      "a": "ANO"
+    },
+    {
+      "id": "hud-fh-yn2",
+      "type": "anone",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Zpívala titulní píseň k Titanicu Madonna?",
+      "a": "NE – Céline Dion"
+    },
+    {
+      "id": "hud-fh-yn3",
+      "type": "anone",
+      "cat": "Hudba ve filmu a hrách",
+      "q": "Je Fantom opery muzikál?",
+      "a": "ANO"
+    }
+  ]
+}

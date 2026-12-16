@@ -1,0 +1,916 @@
+{
+  "id": "periferie",
+  "name": "Počítačové periferie",
+  "questions": [
+    {
+      "id": "s1-0",
+      "type": "otazka",
+      "cat": "Obecně",
+      "q": "Jak se říká zařízení, které se připojuje k počítači zvenku a rozšiřuje jeho možnosti?",
+      "a": "Periferie (periferní zařízení)"
+    },
+    {
+      "id": "s1-1",
+      "type": "otazka",
+      "cat": "Obecně",
+      "q": "Je monitor vstupní, nebo výstupní zařízení?",
+      "a": "Výstupní"
+    },
+    {
+      "id": "s1-2",
+      "type": "otazka",
+      "cat": "Obecně",
+      "q": "Které zařízení je vstupní i výstupní zároveň: myš, dotykový displej, nebo reproduktor?",
+      "a": "Dotykový displej"
+    },
+    {
+      "id": "s1-3",
+      "type": "otazka",
+      "cat": "Obecně",
+      "q": "Jak se jmenuje vlastnost, kdy zařízení po připojení funguje samo bez ručního nastavování?",
+      "a": "Plug and Play"
+    },
+    {
+      "id": "s1-4",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jak se jmenuje nejmenší bod obrazu na monitoru?",
+      "a": "Pixel"
+    },
+    {
+      "id": "s1-5",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jaké rozlišení se označuje jako Full HD?",
+      "a": "1920 × 1080"
+    },
+    {
+      "id": "s1-6",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jaké rozlišení má 4K UHD?",
+      "a": "3840 × 2160"
+    },
+    {
+      "id": "s1-7",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "V jakých jednotkách se udává obnovovací frekvence monitoru?",
+      "a": "V hertzích (Hz)"
+    },
+    {
+      "id": "s1-8",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "V jakých jednotkách se udává úhlopříčka?",
+      "a": "V palcích (1″ = 2,54 cm)"
+    },
+    {
+      "id": "s1-9",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jak se jmenuje typ LCD panelu s nejlepšími pozorovacími úhly a věrnými barvami?",
+      "a": "IPS"
+    },
+    {
+      "id": "s1-10",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Co znamená zkratka OLED?",
+      "a": "Organic Light-Emitting Diode (organická svítivá dioda)"
+    },
+    {
+      "id": "s1-11",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jak se jmenuje starší analogový obrazový konektor, obvykle modrý, s 15 piny?",
+      "a": "VGA (D-Sub)"
+    },
+    {
+      "id": "s1-12",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Který digitální konektor přenáší obraz i zvuk a najdeme ho skoro na každé televizi?",
+      "a": "HDMI"
+    },
+    {
+      "id": "s1-13",
+      "type": "otazka",
+      "cat": "Projektor",
+      "q": "V jakých jednotkách se udává světelný výkon projektoru?",
+      "a": "V (ANSI) lumenech"
+    },
+    {
+      "id": "s1-14",
+      "type": "otazka",
+      "cat": "Projektor",
+      "q": "Jak se jmenuje funkce, která opraví lichoběžníkový tvar obrazu, když projektor stojí šikmo?",
+      "a": "Keystone (korekce lichoběžníku)"
+    },
+    {
+      "id": "s1-15",
+      "type": "otazka",
+      "cat": "Projektor",
+      "q": "Jak se jmenuje technologie projektorů, která tvoří obraz pomocí mikrozrcátek?",
+      "a": "DLP"
+    },
+    {
+      "id": "s1-16",
+      "type": "otazka",
+      "cat": "Projektor",
+      "q": "Jak se říká projektoru, který promítá velký obraz z malé vzdálenosti od plátna?",
+      "a": "Short throw (krátkoprojekční)"
+    },
+    {
+      "id": "s1-17",
+      "type": "otazka",
+      "cat": "Projektor",
+      "q": "Co vyjadřuje kontrastní poměr projektoru?",
+      "a": "Poměr jasu nejsvětlejší bílé a nejtmavší černé"
+    },
+    {
+      "id": "s1-18",
+      "type": "otazka",
+      "cat": "Myš",
+      "q": "Kdo je považován za vynálezce počítačové myši?",
+      "a": "Douglas Engelbart"
+    },
+    {
+      "id": "s1-19",
+      "type": "otazka",
+      "cat": "Myš",
+      "q": "Co udává hodnota DPI u myši?",
+      "a": "Citlivost – počet bodů na palec pohybu"
+    },
+    {
+      "id": "s1-20",
+      "type": "otazka",
+      "cat": "Myš",
+      "q": "Co měly staré myši místo dnešního optického senzoru?",
+      "a": "Kuličku"
+    },
+    {
+      "id": "s1-21",
+      "type": "otazka",
+      "cat": "Myš",
+      "q": "Jak se jmenuje myš, u které se otáčí kuličkou prstem a myš sama stojí na místě?",
+      "a": "Trackball"
+    },
+    {
+      "id": "s1-22",
+      "type": "otazka",
+      "cat": "Myš",
+      "q": "Co u myši udává polling rate?",
+      "a": "Kolikrát za sekundu myš posílá počítači svou polohu (Hz)"
+    },
+    {
+      "id": "s1-23",
+      "type": "otazka",
+      "cat": "Myš",
+      "q": "Jak se jmenuje dotyková plocha na notebooku, která nahrazuje myš?",
+      "a": "Touchpad"
+    },
+    {
+      "id": "s1-24",
+      "type": "otazka",
+      "cat": "Klávesnice",
+      "q": "Jak se jmenuje nejrozšířenější rozložení klávesnice?",
+      "a": "QWERTY"
+    },
+    {
+      "id": "s1-25",
+      "type": "otazka",
+      "cat": "Klávesnice",
+      "q": "Čím se liší české rozložení QWERTZ od QWERTY?",
+      "a": "Má prohozená písmena Y a Z"
+    },
+    {
+      "id": "s1-26",
+      "type": "otazka",
+      "cat": "Klávesnice",
+      "q": "Jak se jmenuje spínač pod každou klávesou mechanické klávesnice?",
+      "a": "Switch"
+    },
+    {
+      "id": "s1-27",
+      "type": "otazka",
+      "cat": "Klávesnice",
+      "q": "Na kterých dvou klávesách jsou hmatové výstupky pro orientaci prstů?",
+      "a": "F a J"
+    },
+    {
+      "id": "s1-28",
+      "type": "otazka",
+      "cat": "Klávesnice",
+      "q": "Která klávesa zapíná a vypíná numerickou část klávesnice?",
+      "a": "Num Lock"
+    },
+    {
+      "id": "s1-29",
+      "type": "otazka",
+      "cat": "Klávesnice",
+      "q": "Co ve Windows udělá klávesová zkratka Win + L?",
+      "a": "Zamkne počítač"
+    },
+    {
+      "id": "s1-30",
+      "type": "otazka",
+      "cat": "Klávesnice",
+      "q": "Jak se jmenuje vlastnost klávesnice, která rozpozná libovolný počet současně stisknutých kláves?",
+      "a": "N-key rollover (anti-ghosting)"
+    },
+    {
+      "id": "s1-31",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "V jakých jednotkách se udává hladina hlasitosti (akustického tlaku)?",
+      "a": "V decibelech (dB)"
+    },
+    {
+      "id": "s1-32",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Jaký je přibližný frekvenční rozsah lidského sluchu?",
+      "a": "20 Hz až 20 kHz"
+    },
+    {
+      "id": "s1-33",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Jak se jmenuje reproduktor určený pro nejhlubší basy?",
+      "a": "Subwoofer"
+    },
+    {
+      "id": "s1-34",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Co znamená označení zvukové soustavy 5.1?",
+      "a": "5 reproduktorů a 1 subwoofer"
+    },
+    {
+      "id": "s1-35",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Jak se jmenuje technologie ve sluchátkách, která aktivně potlačuje okolní hluk?",
+      "a": "ANC (Active Noise Cancelling)"
+    },
+    {
+      "id": "s1-36",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "V jakých jednotkách se udává impedance sluchátek?",
+      "a": "V ohmech (Ω)"
+    },
+    {
+      "id": "s1-37",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Jaký průměr má nejběžnější jack konektor pro sluchátka?",
+      "a": "3,5 mm"
+    },
+    {
+      "id": "s1-38",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Čím se liší aktivní reproduktory od pasivních?",
+      "a": "Aktivní mají vlastní zesilovač a napájení"
+    },
+    {
+      "id": "s1-39",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Jakou barvu má na zvukové kartě výstup pro reproduktory a jakou vstup pro mikrofon?",
+      "a": "Zelenou a růžovou"
+    },
+    {
+      "id": "s2-0",
+      "type": "otazka",
+      "cat": "Obecně",
+      "q": "Přes jaký univerzální konektor se dnes připojuje většina periferií?",
+      "a": "USB"
+    },
+    {
+      "id": "s2-1",
+      "type": "otazka",
+      "cat": "Obecně",
+      "q": "Jak se jmenuje oboustranný (symetrický) USB konektor moderních zařízení?",
+      "a": "USB-C"
+    },
+    {
+      "id": "s2-2",
+      "type": "otazka",
+      "cat": "Obecně",
+      "q": "Jak se jmenuje program, který umožňuje operačnímu systému komunikovat s periferií?",
+      "a": "Ovladač (driver)"
+    },
+    {
+      "id": "s2-3",
+      "type": "otazka",
+      "cat": "Obecně",
+      "q": "Jak se jmenuje bezdrátová technologie s krátkým dosahem, přes kterou se připojují sluchátka nebo myši?",
+      "a": "Bluetooth"
+    },
+    {
+      "id": "s2-4",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Ze kterých tří základních barev se skládá barva každého pixelu?",
+      "a": "Červená, zelená, modrá (RGB)"
+    },
+    {
+      "id": "s2-5",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jak se jmenuje starý typ monitoru s obrazovkou s elektronovým paprskem?",
+      "a": "CRT"
+    },
+    {
+      "id": "s2-6",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Co znamená zkratka LCD?",
+      "a": "Liquid Crystal Display (displej z tekutých krystalů)"
+    },
+    {
+      "id": "s2-7",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jaký poměr stran má většina dnešních širokoúhlých monitorů?",
+      "a": "16:9"
+    },
+    {
+      "id": "s2-8",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jak se jmenuje digitální obrazový konektor určený hlavně pro počítače, nástupce DVI?",
+      "a": "DisplayPort"
+    },
+    {
+      "id": "s2-9",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Co udává doba odezvy monitoru v milisekundách?",
+      "a": "Jak rychle pixel změní barvu"
+    },
+    {
+      "id": "s2-10",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jak se jmenuje technologie NVIDIA, která synchronizuje snímky s monitorem proti trhání obrazu?",
+      "a": "G-Sync (u AMD FreeSync)"
+    },
+    {
+      "id": "s2-11",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Co znamená zkratka HDR u monitoru?",
+      "a": "High Dynamic Range (vysoký dynamický rozsah)"
+    },
+    {
+      "id": "s2-12",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jak se jmenuje jednotka jasu displeje, která odpovídá jedné kandele na metr čtvereční?",
+      "a": "Nit (cd/m²)"
+    },
+    {
+      "id": "s2-13",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Co udává zkratka PPI?",
+      "a": "Hustotu pixelů – počet pixelů na palec"
+    },
+    {
+      "id": "s2-14",
+      "type": "otazka",
+      "cat": "Projektor",
+      "q": "Jak se jmenuje technologie projektoru, ve které světlo prochází třemi LCD panely?",
+      "a": "3LCD"
+    },
+    {
+      "id": "s2-15",
+      "type": "otazka",
+      "cat": "Projektor",
+      "q": "Kterou součástku klasického projektoru je nutné po určitém počtu hodin provozu vyměnit?",
+      "a": "Lampu (výbojku)"
+    },
+    {
+      "id": "s2-16",
+      "type": "otazka",
+      "cat": "Projektor",
+      "q": "Jak se jmenuje zařízení s kamerou, které promítá papírové dokumenty nebo předměty přes projektor?",
+      "a": "Vizualizér"
+    },
+    {
+      "id": "s2-17",
+      "type": "otazka",
+      "cat": "Projektor",
+      "q": "K čemu slouží zoom objektivu projektoru?",
+      "a": "Ke změně velikosti obrazu bez posunutí projektoru"
+    },
+    {
+      "id": "s2-18",
+      "type": "otazka",
+      "cat": "Projektor",
+      "q": "Co udává projekční poměr (throw ratio)?",
+      "a": "Poměr vzdálenosti od plátna k šířce obrazu"
+    },
+    {
+      "id": "s2-19",
+      "type": "otazka",
+      "cat": "Myš",
+      "q": "Jak se jmenuje kolečko na myši, kterým se posouvá stránka?",
+      "a": "Scroll (rolovací kolečko)"
+    },
+    {
+      "id": "s2-20",
+      "type": "otazka",
+      "cat": "Myš",
+      "q": "Jak se jmenuje myš tvarovaná tak, aby ruka zůstala v přirozené poloze jako při podání ruky?",
+      "a": "Vertikální (ergonomická) myš"
+    },
+    {
+      "id": "s2-21",
+      "type": "otazka",
+      "cat": "Myš",
+      "q": "Kterým tlačítkem myši otevřete odkaz v prohlížeči na nové kartě?",
+      "a": "Prostředním (kolečkem)"
+    },
+    {
+      "id": "s2-22",
+      "type": "otazka",
+      "cat": "Myš",
+      "q": "Na jakém povrchu běžná optická myš špatně funguje?",
+      "a": "Na skle nebo lesklém povrchu"
+    },
+    {
+      "id": "s2-23",
+      "type": "otazka",
+      "cat": "Myš",
+      "q": "Jak se jmenuje pero, kterým se ovládá grafický tablet nebo dotykový displej?",
+      "a": "Stylus"
+    },
+    {
+      "id": "s2-25",
+      "type": "otazka",
+      "cat": "Klávesnice",
+      "q": "Jakou klávesovou zkratkou ve Windows přímo otevřete Správce úloh?",
+      "a": "Ctrl + Shift + Esc"
+    },
+    {
+      "id": "s2-27",
+      "type": "otazka",
+      "cat": "Klávesnice",
+      "q": "Jak se jmenuje klávesa, která pořídí snímek obrazovky?",
+      "a": "Print Screen (PrtSc)"
+    },
+    {
+      "id": "s2-29",
+      "type": "otazka",
+      "cat": "Klávesnice",
+      "q": "Jak se říká klávesnici bez numerického bloku?",
+      "a": "TKL (tenkeyless)"
+    },
+    {
+      "id": "s2-31",
+      "type": "otazka",
+      "cat": "Klávesnice",
+      "q": "Kolik funkčních kláves F má standardní klávesnice?",
+      "a": "12 (F1–F12)"
+    },
+    {
+      "id": "s2-32",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Je mikrofon vstupní, nebo výstupní zařízení?",
+      "a": "Vstupní"
+    },
+    {
+      "id": "s2-33",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Jak se jmenují sluchátka, která se vkládají přímo do zvukovodu?",
+      "a": "Pecková / in-ear (špunty)"
+    },
+    {
+      "id": "s2-34",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Čím se liší otevřená sluchátka od uzavřených?",
+      "a": "Otevřená propouštějí zvuk ven i dovnitř, uzavřená izolují"
+    },
+    {
+      "id": "s2-35",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Jak se jmenují sluchátka s mikrofonem?",
+      "a": "Headset"
+    },
+    {
+      "id": "s2-36",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Jak se jmenuje reproduktor určený pro vysoké tóny?",
+      "a": "Výškový reproduktor (tweeter)"
+    },
+    {
+      "id": "s2-37",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Co udává vzorkovací frekvence 44,1 kHz?",
+      "a": "Kolikrát za sekundu se zaznamená vzorek zvuku (kvalita CD)"
+    },
+    {
+      "id": "s2-38",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Jak se jmenuje zařízení, které zesiluje signál pro pasivní reproduktory?",
+      "a": "Zesilovač"
+    },
+    {
+      "id": "s2-39",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Jak se jmenuje technologie sluchátek, které přenášejí zvuk přes kosti lebky místo do ucha?",
+      "a": "Kostní vedení"
+    },
+    {
+      "id": "s3-0",
+      "type": "otazka",
+      "cat": "Obecně",
+      "q": "Jak se jmenuje zařízení, které převádí papírový dokument do digitální podoby?",
+      "a": "Skener"
+    },
+    {
+      "id": "s3-1",
+      "type": "otazka",
+      "cat": "Obecně",
+      "q": "Jak se jmenuje rozbočovač, který z jednoho USB portu udělá několik portů?",
+      "a": "USB hub"
+    },
+    {
+      "id": "s3-2",
+      "type": "otazka",
+      "cat": "Obecně",
+      "q": "Která verze USB jako první nesla označení SuperSpeed a mívá modrý konektor?",
+      "a": "USB 3.0"
+    },
+    {
+      "id": "s3-3",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jak se označuje rozlišení 2560 × 1440?",
+      "a": "QHD (1440p)"
+    },
+    {
+      "id": "s3-4",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jak se jmenuje vada displeje, kdy jeden bod trvale svítí nebo nesvítí?",
+      "a": "Vadný (mrtvý) pixel"
+    },
+    {
+      "id": "s3-5",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jak se jmenuje standard otvorů pro uchycení monitoru na držák nebo rameno?",
+      "a": "VESA"
+    },
+    {
+      "id": "s3-6",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jak se jmenuje typ LCD panelu s vysokým kontrastem, ale horšími pozorovacími úhly než IPS?",
+      "a": "VA"
+    },
+    {
+      "id": "s3-7",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jak se jmenuje vada OLED displeje, kdy po dlouhém zobrazení statického obrazu zůstane jeho stopa?",
+      "a": "Vypálení (burn-in)"
+    },
+    {
+      "id": "s3-8",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jak se říká monitorům s poměrem stran 21:9?",
+      "a": "Ultrawide"
+    },
+    {
+      "id": "s3-9",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Jak se jmenuje obrazový konektor s bílou koncovkou, který se používal před HDMI a DisplayPortem?",
+      "a": "DVI"
+    },
+    {
+      "id": "s3-10",
+      "type": "otazka",
+      "cat": "Monitor",
+      "q": "Čím je podsvícen dnešní LCD monitor?",
+      "a": "LED diodami"
+    },
+    {
+      "id": "s3-11",
+      "type": "otazka",
+      "cat": "Projektor",
+      "q": "Jak se jmenuje bílá plocha, na kterou projektor promítá obraz?",
+      "a": "Projekční plátno"
+    },
+    {
+      "id": "s3-12",
+      "type": "otazka",
+      "cat": "Projektor",
+      "q": "Co znamená nativní rozlišení projektoru?",
+      "a": "Skutečný počet pixelů zobrazovacího čipu"
+    },
+    {
+      "id": "s3-13",
+      "type": "otazka",
+      "cat": "Projektor",
+      "q": "Proč se po vypnutí projektoru s lampou ještě chvíli točí ventilátor?",
+      "a": "Dochlazuje lampu"
+    },
+    {
+      "id": "s3-14",
+      "type": "otazka",
+      "cat": "Projektor",
+      "q": "Jak se jmenuje tabule, kterou lze spolu s projektorem ovládat dotykem nebo perem?",
+      "a": "Interaktivní tabule"
+    },
+    {
+      "id": "s3-15",
+      "type": "otazka",
+      "cat": "Projektor",
+      "q": "Co se stane s obrazem, když projektor oddálíte od plátna?",
+      "a": "Obraz se zvětší"
+    },
+    {
+      "id": "s3-16",
+      "type": "otazka",
+      "cat": "Myš",
+      "q": "Jak se jmenuje akce, kdy podržíte tlačítko myši a přetáhnete objekt jinam?",
+      "a": "Drag and drop (táhni a pusť)"
+    },
+    {
+      "id": "s3-18",
+      "type": "otazka",
+      "cat": "Myš",
+      "q": "Jak se jmenuje malý tyčinkový ovladač uprostřed klávesnice notebooků ThinkPad?",
+      "a": "TrackPoint"
+    },
+    {
+      "id": "s3-19",
+      "type": "otazka",
+      "cat": "Myš",
+      "q": "Jak se jmenuje malý USB přijímač bezdrátové myši?",
+      "a": "Dongle (USB přijímač)"
+    },
+    {
+      "id": "s3-22",
+      "type": "otazka",
+      "cat": "Klávesnice",
+      "q": "Která klávesa přepíná mezi vkládáním a přepisováním textu?",
+      "a": "Insert"
+    },
+    {
+      "id": "s3-25",
+      "type": "otazka",
+      "cat": "Klávesnice",
+      "q": "Jak se jmenuje klávesnice zobrazená na obrazovce, na které se píše myší nebo dotykem?",
+      "a": "Klávesnice na obrazovce (virtuální)"
+    },
+    {
+      "id": "s3-26",
+      "type": "otazka",
+      "cat": "Klávesnice",
+      "q": "Jak se jmenují odnímatelné čepičky kláves mechanické klávesnice?",
+      "a": "Keycaps"
+    },
+    {
+      "id": "s3-27",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Jak se jmenuje jack se čtyřmi kontakty, který přenáší zvuk do sluchátek i z mikrofonu?",
+      "a": "TRRS (4pólový jack)"
+    },
+    {
+      "id": "s3-28",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Jak se jmenuje pískání, které vznikne, když mikrofon snímá zvuk z reproduktoru?",
+      "a": "Zpětná vazba (feedback)"
+    },
+    {
+      "id": "s3-29",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Jak se jmenují sluchátka, jejichž náušníky obepínají celé ucho?",
+      "a": "Over-ear"
+    },
+    {
+      "id": "s3-30",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Co znamená, že je reproduktor dvoupásmový?",
+      "a": "Má zvlášť měnič pro basy a středy a zvlášť pro výšky"
+    },
+    {
+      "id": "s3-31",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Jak se jmenuje prostorový zvukový formát firmy Dolby, který přidává zvuk i shora?",
+      "a": "Dolby Atmos"
+    },
+    {
+      "id": "s3-32",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Jak se jmenuje součástka, která převádí digitální signál na analogový zvuk?",
+      "a": "DAC (D/A převodník)"
+    },
+    {
+      "id": "s3-33",
+      "type": "otazka",
+      "cat": "Zvuk",
+      "q": "Co znamená zkratka TWS u bezdrátových sluchátek?",
+      "a": "True Wireless Stereo"
+    },
+    {
+      "id": "yn-0",
+      "type": "anone",
+      "cat": "Myš",
+      "q": "Je myš vstupní zařízení?",
+      "a": "ANO"
+    },
+    {
+      "id": "yn-1",
+      "type": "anone",
+      "cat": "Projektor",
+      "q": "Je projektor vstupní zařízení?",
+      "a": "NE"
+    },
+    {
+      "id": "yn-2",
+      "type": "anone",
+      "cat": "Monitor",
+      "q": "Má rozlišení Full HD 1920 × 1080 pixelů?",
+      "a": "ANO"
+    },
+    {
+      "id": "yn-3",
+      "type": "anone",
+      "cat": "Monitor",
+      "q": "Přenáší konektor VGA digitální signál?",
+      "a": "NE – je analogový"
+    },
+    {
+      "id": "yn-4",
+      "type": "anone",
+      "cat": "Monitor",
+      "q": "Umí HDMI přenášet zároveň obraz i zvuk?",
+      "a": "ANO"
+    },
+    {
+      "id": "yn-5",
+      "type": "anone",
+      "cat": "Monitor",
+      "q": "Měří jeden palec 2,56 cm?",
+      "a": "NE (2,54 cm)"
+    },
+    {
+      "id": "yn-6",
+      "type": "anone",
+      "cat": "Monitor",
+      "q": "Potřebuje OLED displej podsvícení?",
+      "a": "NE – pixely svítí samy"
+    },
+    {
+      "id": "yn-7",
+      "type": "anone",
+      "cat": "Klávesnice",
+      "q": "Má rozložení QWERTZ prohozená písmena Y a Z oproti QWERTY?",
+      "a": "ANO"
+    },
+    {
+      "id": "yn-8",
+      "type": "anone",
+      "cat": "Myš",
+      "q": "Udává hodnota DPI hmotnost myši?",
+      "a": "NE – udává citlivost"
+    },
+    {
+      "id": "yn-9",
+      "type": "anone",
+      "cat": "Zvuk",
+      "q": "Je subwoofer určen pro vysoké tóny?",
+      "a": "NE – pro nejhlubší basy"
+    },
+    {
+      "id": "yn-10",
+      "type": "anone",
+      "cat": "Zvuk",
+      "q": "Slyší člověk zvuk o frekvenci 50 kHz?",
+      "a": "NE – sluch končí kolem 20 kHz"
+    },
+    {
+      "id": "yn-11",
+      "type": "anone",
+      "cat": "Obecně",
+      "q": "Je konektor USB-C oboustranný?",
+      "a": "ANO"
+    },
+    {
+      "id": "yn-12",
+      "type": "anone",
+      "cat": "Monitor",
+      "q": "Znamená vyšší obnovovací frekvence plynulejší obraz?",
+      "a": "ANO"
+    },
+    {
+      "id": "yn-13",
+      "type": "anone",
+      "cat": "Projektor",
+      "q": "Udává se světelný výkon projektoru v lumenech?",
+      "a": "ANO"
+    },
+    {
+      "id": "yn-14",
+      "type": "anone",
+      "cat": "Klávesnice",
+      "q": "Slouží zkratka Ctrl + C k vložení textu?",
+      "a": "NE – ke kopírování"
+    },
+    {
+      "id": "yn-15",
+      "type": "anone",
+      "cat": "Zvuk",
+      "q": "Potřebují pasivní reproduktory externí zesilovač?",
+      "a": "ANO"
+    },
+    {
+      "id": "yn-16",
+      "type": "anone",
+      "cat": "Zvuk",
+      "q": "Izolují uzavřená sluchátka od okolí lépe než otevřená?",
+      "a": "ANO"
+    },
+    {
+      "id": "yn-18",
+      "type": "anone",
+      "cat": "Klávesnice",
+      "q": "Mají klávesy F a H hmatové výstupky?",
+      "a": "NE (F a J)"
+    },
+    {
+      "id": "yn-19",
+      "type": "anone",
+      "cat": "Myš",
+      "q": "Je trackball druh klávesnice?",
+      "a": "NE – je to ukazovací zařízení"
+    },
+    {
+      "id": "yn-20",
+      "type": "anone",
+      "cat": "Zvuk",
+      "q": "Udává se impedance sluchátek v ohmech?",
+      "a": "ANO"
+    },
+    {
+      "id": "yn-21",
+      "type": "anone",
+      "cat": "Klávesnice",
+      "q": "Má standardní klávesnice 10 funkčních kláves F?",
+      "a": "NE – má jich 12"
+    },
+    {
+      "id": "yn-22",
+      "type": "anone",
+      "cat": "Monitor",
+      "q": "Je IPS typ LCD panelu?",
+      "a": "ANO"
+    },
+    {
+      "id": "yn-23",
+      "type": "anone",
+      "cat": "Klávesnice",
+      "q": "Vrací zkratka Ctrl + Z poslední akci?",
+      "a": "ANO"
+    },
+    {
+      "id": "yn-24",
+      "type": "anone",
+      "cat": "Projektor",
+      "q": "Je keystone funkce myši?",
+      "a": "NE – je to korekce obrazu projektoru"
+    },
+    {
+      "id": "yn-25",
+      "type": "anone",
+      "cat": "Zvuk",
+      "q": "Je mikrofon výstupní zařízení?",
+      "a": "NE – je vstupní"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 # Hexkvíz
 
 Vědomostní hra pro dva týmy na trojúhelníkové desce z 28 hexagonů, inspirovaná formátem AZ-kvízu.
-Běží čistě lokálně v prohlížeči, nepotřebuje internet ani instalaci.
+Běží lokálně v prohlížeči. K ukládání otázek do souborů (a na GitHub) potřebuje Python.
 
 Hra má **dvě okna**:
 
@@ -12,13 +12,16 @@ Hra má **dvě okna**:
 
 ## Spuštění
 
-1. Otevři `index.html` (dvojklikem, nejlépe v Chrome nebo Edge).
+1. Spusť **`spustit.bat`** (dvojklikem). Otevře se okno serveru a v prohlížeči hra
+   na `http://localhost:8765`. Okno serveru nech během hry otevřené.
 2. Klikni na **📽 Otevřít projektor** (nebo klávesa `P`).
 3. Nové okno přetáhni na projektor a stiskni v něm `F` (nebo dvojklik) – celá obrazovka.
 4. Dole u moderátora musí svítit **✓ Projektor připojen**.
 
-> Pokud prohlížeč okno zablokuje, povol vyskakovací okna. Kdyby spojení přes `file://` nefungovalo,
-> spusť ve složce `python -m http.server 8765` a otevři `http://localhost:8765`.
+> Pokud prohlížeč okno zablokuje, povol vyskakovací okna. Server potřebuje
+> [Python](https://www.python.org/downloads/) (místo `spustit.bat` lze i `python server.py`).
+> Hra jde otevřít i přímo přes `index.html`, ale pak otázky jen čte (kopie z posledního
+> spuštění se serverem) a nejdou upravovat ani importovat.
 
 Zvuky hraje okno projektoru – prohlížeč je povolí až po prvním kliknutí do toho okna.
 
@@ -27,7 +30,9 @@ Zvuky hraje okno projektoru – prohlížeč je povolí až po prvním kliknutí
 Podle herního řádu AZ-kvízu (body 7–11 a 21):
 
 - O tom, kdo začíná, rozhoduje **los** (nebo ho zvolíš v dialogu Nová hra).
-- Týmy se střídají. Tým na tahu si vybere číslo pole, moderátor na něj klikne.
+- Tým na tahu si vybere číslo pole, moderátor na něj klikne.
+- **Kdo získá pole, předává tah soupeři** – další pole vybírá vždy tým, který pole nezískal.
+  Když pole zčerná, tahy se prostě střídají.
 - **Limit na výběr pole** (v TV 5 s): kdo nevybere včas, ztrácí tah – právo volby má soupeř.
   Odpočet běží od druhého tahu, první výběr hry je bez limitu.
 - **Prázdné pole** → běžná otázka.
@@ -35,7 +40,6 @@ Podle herního řádu AZ-kvízu (body 7–11 a 21):
   - **Špatně** (`2`) → soupeř odpovídat nechce, pole zčerná.
   - **Chce odpovídat druhý tým** (`3`) → soupeř odpovídá (bez možnosti opravy):
     správně → pole je jeho, špatně → pole zčerná.
-  - Ve všech případech je další tah na týmu, který na otázku neodpovídal jako první.
     (Šanci pro soupeře lze vypnout v nastavení, pak tlačítko 3 zmizí.)
 - **Černé pole** → otázka ANO / NE. Správně → pole získá tým na tahu, špatně → získá ho soupeř.
 - Vyhrává tým, jehož souvislá řada polí spojí **všechny tři strany** trojúhelníku.
@@ -91,15 +95,34 @@ Ve správě můžeš:
 - vytvářet, přejmenovávat a mazat témata,
 - hromadně vložit otázky, jedna na řádek: `Okruh | Otázka | Odpověď`,
 - hledat a filtrovat podle typu, okruhu a stavu, vracet použité otázky do hry (↺),
-- **Export / Import** témat do souboru `.json` (záloha, sdílení s kolegy),
-- **Export jako otazky.js** – vygeneruje nový soubor [`js/otazky.js`](js/otazky.js); když jím
-  nahradíš ten v repozitáři a commitneš ho, tvoje otázky budou výchozí všude.
+- **Import** – každý importovaný soubor `.json` se uloží jako **nové téma = nový soubor**
+  ve složce `otazky/` (lze vybrat víc souborů najednou),
+- **Export** tématu nebo všech témat do `.json` (záloha, sdílení s kolegy).
 
-Úpravy se ukládají v prohlížeči (localStorage). Výchozí otázky z `js/otazky.js` se do nich
-automaticky doplňují – kromě těch, které jsi smazal. **Obnovit výchozí** zahodí všechny úpravy.
+### Kde jsou otázky uložené
 
-> Otázky žijí v prohlížeči, ve kterém je upravuješ. Před přechodem na jiný počítač nebo prohlížeč
-> si je vyexportuj (nebo použij *Export jako otazky.js* a commitni je).
+Každé téma je jeden soubor ve složce [`otazky/`](otazky/), např. `otazky/periferie.json`:
+
+```json
+{
+  "id": "periferie",
+  "name": "Počítačové periferie",
+  "questions": [
+    { "id": "s1-0", "type": "otazka", "cat": "Obecně", "q": "Znění otázky", "a": "Odpověď" },
+    { "id": "yn-0", "type": "anone",  "cat": "Monitor", "q": "Otázka ANO / NE?", "a": "ANO" }
+  ]
+}
+```
+
+Každou změnu (import, úprava, smazání) zapíše server do souborů, **sám ji commitne a pošle
+na GitHub** (`git push`) – změny během pár sekund se spojí do jednoho commitu. Stav ukládání
+ukazuje lišta nahoře ve Správě otázek. Když push selže (třeba bez internetu), změna zůstane
+uložená lokálně v gitu a odešle se s další změnou, případně ručně přes `git push`.
+
+Na jiném počítači stačí repozitář naklonovat (nebo `git pull`) a spustit `spustit.bat`.
+Soubory v `otazky/` jde upravovat i ručně – po uložení klikni ve Správě otázek na **⟳ Načíst znovu**.
+
+Seznam použitých otázek a nastavení si pamatuje prohlížeč (localStorage).
 
 ## Nastavení
 
@@ -111,8 +134,10 @@ zvuky a zobrazení znění otázky na projektoru.
 ```
 index.html        moderátor
 projektor.html    projektor
-js/otazky.js      výchozí otázky (témata)
-js/databaze.js    databáze otázek (úpravy, import/export)
+spustit.bat       spuštění hry (server + prohlížeč)
+server.py         lokální server: hra, soubory otázek, commit a push na GitHub
+otazky/           otázky – každé téma jeden .json soubor
+js/databaze.js    databáze otázek (čtení a zápis přes server, import/export)
 js/spravce.js     okno Správa otázek
 js/deska.js       deska, výpočet výhry, vykreslení
 css/              styly

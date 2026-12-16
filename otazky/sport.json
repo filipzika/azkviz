@@ -1,0 +1,706 @@
+{
+  "id": "sport",
+  "name": "Sport",
+  "questions": [
+    {
+      "id": "spo-fb-0",
+      "type": "otazka",
+      "cat": "Fotbal",
+      "q": "Kolik hráčů má fotbalový tým na hřišti?",
+      "a": "11"
+    },
+    {
+      "id": "spo-fb-1",
+      "type": "otazka",
+      "cat": "Fotbal",
+      "q": "Jak dlouho trvá řádná hrací doba fotbalového zápasu?",
+      "a": "2 × 45 minut"
+    },
+    {
+      "id": "spo-fb-2",
+      "type": "otazka",
+      "cat": "Fotbal",
+      "q": "Který stát vyhrál mistrovství světa ve fotbale 2022?",
+      "a": "Argentina"
+    },
+    {
+      "id": "spo-fb-3",
+      "type": "otazka",
+      "cat": "Fotbal",
+      "q": "Ve které zemi se konalo mistrovství světa ve fotbale 2022?",
+      "a": "V Kataru"
+    },
+    {
+      "id": "spo-fb-4",
+      "type": "otazka",
+      "cat": "Fotbal",
+      "q": "Kolikrát vyhrála Brazílie mistrovství světa ve fotbale?",
+      "a": "Pětkrát"
+    },
+    {
+      "id": "spo-fb-5",
+      "type": "otazka",
+      "cat": "Fotbal",
+      "q": "Jak se jmenuje nejprestižnější evropská klubová fotbalová soutěž?",
+      "a": "Liga mistrů UEFA"
+    },
+    {
+      "id": "spo-fb-6",
+      "type": "otazka",
+      "cat": "Fotbal",
+      "q": "Jak se jmenuje ocenění pro nejlepšího fotbalistu roku?",
+      "a": "Zlatý míč (Ballon d'Or)"
+    },
+    {
+      "id": "spo-fb-7",
+      "type": "otazka",
+      "cat": "Fotbal",
+      "q": "Kdo získal nejvíc Zlatých míčů?",
+      "a": "Lionel Messi"
+    },
+    {
+      "id": "spo-fb-8",
+      "type": "otazka",
+      "cat": "Fotbal",
+      "q": "Jak se nazývá situace, kdy jeden hráč dá v zápase tři góly?",
+      "a": "Hattrick"
+    },
+    {
+      "id": "spo-fb-9",
+      "type": "otazka",
+      "cat": "Fotbal",
+      "q": "Z jaké vzdálenosti se kope pokutový kop?",
+      "a": "Z 11 metrů"
+    },
+    {
+      "id": "spo-fb-10",
+      "type": "otazka",
+      "cat": "Fotbal",
+      "q": "Kteří dva čeští fotbalisté získali Zlatý míč?",
+      "a": "Josef Masopust a Pavel Nedvěd"
+    },
+    {
+      "id": "spo-fb-11",
+      "type": "otazka",
+      "cat": "Fotbal",
+      "q": "Ve kterém roce se Československo stalo mistrem Evropy ve fotbale?",
+      "a": "1976"
+    },
+    {
+      "id": "spo-fb-12",
+      "type": "otazka",
+      "cat": "Fotbal",
+      "q": "Podle kterého českého hráče se jmenuje dloubnutá penalta?",
+      "a": "Antonín Panenka"
+    },
+    {
+      "id": "spo-fb-13",
+      "type": "otazka",
+      "cat": "Fotbal",
+      "q": "Kolik týmů se poprvé účastnilo mistrovství světa ve fotbale 2026?",
+      "a": "48"
+    },
+    {
+      "id": "spo-fb-14",
+      "type": "otazka",
+      "cat": "Fotbal",
+      "q": "Jak se zkratkou označuje videorozhodčí?",
+      "a": "VAR"
+    },
+    {
+      "id": "spo-fb-15",
+      "type": "otazka",
+      "cat": "Fotbal",
+      "q": "Jakou barvou karty rozhodčí hráče vyloučí?",
+      "a": "Červenou"
+    },
+    {
+      "id": "spo-fb-yn0",
+      "type": "anone",
+      "cat": "Fotbal",
+      "q": "Smí brankář chytat míč rukama v celém pokutovém území?",
+      "a": "ANO"
+    },
+    {
+      "id": "spo-fb-yn1",
+      "type": "anone",
+      "cat": "Fotbal",
+      "q": "Může být hráč v ofsajdu na vlastní polovině hřiště?",
+      "a": "NE"
+    },
+    {
+      "id": "spo-fb-yn2",
+      "type": "anone",
+      "cat": "Fotbal",
+      "q": "Pochází moderní fotbal z Anglie?",
+      "a": "ANO"
+    },
+    {
+      "id": "spo-fb-yn3",
+      "type": "anone",
+      "cat": "Fotbal",
+      "q": "Koná se mistrovství světa ve fotbale každé dva roky?",
+      "a": "NE – každé čtyři roky"
+    },
+    {
+      "id": "spo-hk-0",
+      "type": "otazka",
+      "cat": "Hokej",
+      "q": "Kolik hráčů má hokejový tým na ledě při plném počtu?",
+      "a": "5 hráčů v poli a brankář"
+    },
+    {
+      "id": "spo-hk-1",
+      "type": "otazka",
+      "cat": "Hokej",
+      "q": "Kolik třetin má hokejový zápas?",
+      "a": "3 (po 20 minutách)"
+    },
+    {
+      "id": "spo-hk-2",
+      "type": "otazka",
+      "cat": "Hokej",
+      "q": "Jak se jmenuje nejslavnější zámořská hokejová soutěž?",
+      "a": "NHL"
+    },
+    {
+      "id": "spo-hk-3",
+      "type": "otazka",
+      "cat": "Hokej",
+      "q": "Jakou trofej získá vítěz NHL?",
+      "a": "Stanleyův pohár"
+    },
+    {
+      "id": "spo-hk-4",
+      "type": "otazka",
+      "cat": "Hokej",
+      "q": "Na kterých olympijských hrách vyhráli čeští hokejisté zlato?",
+      "a": "V Naganu 1998"
+    },
+    {
+      "id": "spo-hk-5",
+      "type": "otazka",
+      "cat": "Hokej",
+      "q": "Kdo vstřelil vítězný gól ve finále v Naganu?",
+      "a": "Petr Svoboda"
+    },
+    {
+      "id": "spo-hk-6",
+      "type": "otazka",
+      "cat": "Hokej",
+      "q": "Jakou přezdívku má brankář Dominik Hašek?",
+      "a": "Dominátor"
+    },
+    {
+      "id": "spo-hk-7",
+      "type": "otazka",
+      "cat": "Hokej",
+      "q": "S jakým číslem na dresu hraje Jaromír Jágr?",
+      "a": "68"
+    },
+    {
+      "id": "spo-hk-8",
+      "type": "otazka",
+      "cat": "Hokej",
+      "q": "Ve kterém roce vyhráli Češi mistrovství světa v hokeji na domácím ledě v Praze?",
+      "a": "2024"
+    },
+    {
+      "id": "spo-hk-9",
+      "type": "otazka",
+      "cat": "Hokej",
+      "q": "Který tým porazili Češi ve finále mistrovství světa 2024?",
+      "a": "Švýcarsko"
+    },
+    {
+      "id": "spo-hk-10",
+      "type": "otazka",
+      "cat": "Hokej",
+      "q": "Z jakého materiálu je hokejový puk?",
+      "a": "Z vulkanizované gumy"
+    },
+    {
+      "id": "spo-hk-11",
+      "type": "otazka",
+      "cat": "Hokej",
+      "q": "Jak se česky nazývá icing?",
+      "a": "Zakázané uvolnění"
+    },
+    {
+      "id": "spo-hk-12",
+      "type": "otazka",
+      "cat": "Hokej",
+      "q": "Jak se jmenuje modře vyznačený prostor před brankou?",
+      "a": "Brankoviště"
+    },
+    {
+      "id": "spo-hk-13",
+      "type": "otazka",
+      "cat": "Hokej",
+      "q": "Na jak dlouho odchází hráč na trestnou lavici při menším trestu?",
+      "a": "Na 2 minuty"
+    },
+    {
+      "id": "spo-hk-14",
+      "type": "otazka",
+      "cat": "Hokej",
+      "q": "Jak se jmenuje nejvyšší česká hokejová soutěž?",
+      "a": "Extraliga"
+    },
+    {
+      "id": "spo-hk-15",
+      "type": "otazka",
+      "cat": "Hokej",
+      "q": "Ve kterém klubu je Jaromír Jágr majitelem i hráčem?",
+      "a": "Rytíři Kladno"
+    },
+    {
+      "id": "spo-hk-yn0",
+      "type": "anone",
+      "cat": "Hokej",
+      "q": "Je Jaromír Jágr druhým nejproduktivnějším hráčem v historii NHL?",
+      "a": "ANO – po Waynu Gretzkym"
+    },
+    {
+      "id": "spo-hk-yn1",
+      "type": "anone",
+      "cat": "Hokej",
+      "q": "Hraje se lední hokej na letních olympijských hrách?",
+      "a": "NE – na zimních"
+    },
+    {
+      "id": "spo-hk-yn2",
+      "type": "anone",
+      "cat": "Hokej",
+      "q": "Trvá hokejová třetina 20 minut čistého času?",
+      "a": "ANO"
+    },
+    {
+      "id": "spo-hk-yn3",
+      "type": "anone",
+      "cat": "Hokej",
+      "q": "Porazili Češi ve finále v Naganu Kanadu?",
+      "a": "NE – Rusko"
+    },
+    {
+      "id": "spo-oh-0",
+      "type": "otazka",
+      "cat": "Olympijské hry",
+      "q": "Ve kterém řeckém místě se konaly antické olympijské hry?",
+      "a": "V Olympii"
+    },
+    {
+      "id": "spo-oh-1",
+      "type": "otazka",
+      "cat": "Olympijské hry",
+      "q": "Kdo obnovil novodobé olympijské hry?",
+      "a": "Pierre de Coubertin"
+    },
+    {
+      "id": "spo-oh-2",
+      "type": "otazka",
+      "cat": "Olympijské hry",
+      "q": "Kde a kdy se konaly první novodobé olympijské hry?",
+      "a": "V Athénách roku 1896"
+    },
+    {
+      "id": "spo-oh-3",
+      "type": "otazka",
+      "cat": "Olympijské hry",
+      "q": "Kolik kruhů má olympijská vlajka?",
+      "a": "5"
+    },
+    {
+      "id": "spo-oh-4",
+      "type": "otazka",
+      "cat": "Olympijské hry",
+      "q": "Co symbolizuje pět olympijských kruhů?",
+      "a": "Pět spojených kontinentů"
+    },
+    {
+      "id": "spo-oh-5",
+      "type": "otazka",
+      "cat": "Olympijské hry",
+      "q": "Ve kterém městě se konaly letní olympijské hry 2024?",
+      "a": "V Paříži"
+    },
+    {
+      "id": "spo-oh-6",
+      "type": "otazka",
+      "cat": "Olympijské hry",
+      "q": "Kde se konaly zimní olympijské hry 2026?",
+      "a": "V Miláně a Cortině d'Ampezzo"
+    },
+    {
+      "id": "spo-oh-7",
+      "type": "otazka",
+      "cat": "Olympijské hry",
+      "q": "Ve kterém městě se budou konat letní olympijské hry 2028?",
+      "a": "V Los Angeles"
+    },
+    {
+      "id": "spo-oh-8",
+      "type": "otazka",
+      "cat": "Olympijské hry",
+      "q": "Která česká sportovkyně získala nejvíc olympijských zlatých medailí?",
+      "a": "Věra Čáslavská (7)"
+    },
+    {
+      "id": "spo-oh-9",
+      "type": "otazka",
+      "cat": "Olympijské hry",
+      "q": "Ve kterých dvou sportech závodí Ester Ledecká?",
+      "a": "Ve snowboardingu a alpském lyžování"
+    },
+    {
+      "id": "spo-oh-10",
+      "type": "otazka",
+      "cat": "Olympijské hry",
+      "q": "Kolik zlatých medailí získal Emil Zátopek na olympiádě v Helsinkách 1952?",
+      "a": "Tři (5 km, 10 km a maraton)"
+    },
+    {
+      "id": "spo-oh-11",
+      "type": "otazka",
+      "cat": "Olympijské hry",
+      "q": "Jak dlouhý je maraton?",
+      "a": "42,195 km"
+    },
+    {
+      "id": "spo-oh-12",
+      "type": "otazka",
+      "cat": "Olympijské hry",
+      "q": "Ve kterém sportu závodí Martina Sáblíková?",
+      "a": "V rychlobruslení"
+    },
+    {
+      "id": "spo-oh-13",
+      "type": "otazka",
+      "cat": "Olympijské hry",
+      "q": "Který Čech jako první na světě překonal v desetiboji hranici 9 000 bodů?",
+      "a": "Roman Šebrle"
+    },
+    {
+      "id": "spo-oh-14",
+      "type": "otazka",
+      "cat": "Olympijské hry",
+      "q": "Ve které disciplíně získal Jan Železný olympijská zlata?",
+      "a": "V hodu oštěpem"
+    },
+    {
+      "id": "spo-oh-15",
+      "type": "otazka",
+      "cat": "Olympijské hry",
+      "q": "Odkud se přiváží olympijský oheň?",
+      "a": "Z Olympie v Řecku"
+    },
+    {
+      "id": "spo-oh-yn0",
+      "type": "anone",
+      "cat": "Olympijské hry",
+      "q": "Konají se letní a zimní olympijské hry ve stejném roce?",
+      "a": "NE – od roku 1994 se střídají po dvou letech"
+    },
+    {
+      "id": "spo-oh-yn1",
+      "type": "anone",
+      "cat": "Olympijské hry",
+      "q": "Získala Ester Ledecká na jedněch hrách zlato ve dvou různých sportech?",
+      "a": "ANO – v Pchjongčchangu 2018"
+    },
+    {
+      "id": "spo-oh-yn2",
+      "type": "anone",
+      "cat": "Olympijské hry",
+      "q": "Byl maraton součástí prvních novodobých olympijských her?",
+      "a": "ANO"
+    },
+    {
+      "id": "spo-oh-yn3",
+      "type": "anone",
+      "cat": "Olympijské hry",
+      "q": "Je zlatá olympijská medaile z ryzího zlata?",
+      "a": "NE – je z pozlaceného stříbra"
+    },
+    {
+      "id": "spo-ds-0",
+      "type": "otazka",
+      "cat": "Další sporty",
+      "q": "Kolik grandslamových turnajů se hraje v tenise za rok?",
+      "a": "4"
+    },
+    {
+      "id": "spo-ds-1",
+      "type": "otazka",
+      "cat": "Další sporty",
+      "q": "Který grandslamový turnaj se hraje na antuce?",
+      "a": "French Open (Roland Garros)"
+    },
+    {
+      "id": "spo-ds-2",
+      "type": "otazka",
+      "cat": "Další sporty",
+      "q": "Který grandslamový turnaj se hraje na trávě?",
+      "a": "Wimbledon"
+    },
+    {
+      "id": "spo-ds-3",
+      "type": "otazka",
+      "cat": "Další sporty",
+      "q": "Jak se v tenise nazývá stav 40 : 40?",
+      "a": "Shoda"
+    },
+    {
+      "id": "spo-ds-4",
+      "type": "otazka",
+      "cat": "Další sporty",
+      "q": "Která česká tenistka vyhrála Wimbledon v letech 2011 a 2014?",
+      "a": "Petra Kvitová"
+    },
+    {
+      "id": "spo-ds-5",
+      "type": "otazka",
+      "cat": "Další sporty",
+      "q": "Kolikrát vyhrála Martina Navrátilová Wimbledon ve dvouhře?",
+      "a": "Devětkrát"
+    },
+    {
+      "id": "spo-ds-6",
+      "type": "otazka",
+      "cat": "Další sporty",
+      "q": "Kolik bodů má v basketbalu koš hozený zpoza oblouku?",
+      "a": "3"
+    },
+    {
+      "id": "spo-ds-7",
+      "type": "otazka",
+      "cat": "Další sporty",
+      "q": "Kolik hráčů má volejbalové družstvo na hřišti?",
+      "a": "6"
+    },
+    {
+      "id": "spo-ds-8",
+      "type": "otazka",
+      "cat": "Další sporty",
+      "q": "Kteří dva jezdci mají nejvíc titulů mistra světa formule 1?",
+      "a": "Michael Schumacher a Lewis Hamilton (po 7)"
+    },
+    {
+      "id": "spo-ds-9",
+      "type": "otazka",
+      "cat": "Další sporty",
+      "q": "Jakou barvu má dres vedoucího jezdce Tour de France?",
+      "a": "Žlutou"
+    },
+    {
+      "id": "spo-ds-10",
+      "type": "otazka",
+      "cat": "Další sporty",
+      "q": "Jak se v golfu nazývá zahrání jamky jedinou ranou?",
+      "a": "Hole in one"
+    },
+    {
+      "id": "spo-ds-11",
+      "type": "otazka",
+      "cat": "Další sporty",
+      "q": "Jak se v šachu nazývá tah, kdy se zároveň pohne králem a věží?",
+      "a": "Rošáda"
+    },
+    {
+      "id": "spo-ds-12",
+      "type": "otazka",
+      "cat": "Další sporty",
+      "q": "Jaký je nejvyšší možný nához třemi šipkami?",
+      "a": "180"
+    },
+    {
+      "id": "spo-ds-13",
+      "type": "otazka",
+      "cat": "Další sporty",
+      "q": "Jak se v bowlingu nazývá shození všech kuželek prvním hodem?",
+      "a": "Strike"
+    },
+    {
+      "id": "spo-ds-14",
+      "type": "otazka",
+      "cat": "Další sporty",
+      "q": "Kolik hráčů má basketbalový tým na hřišti?",
+      "a": "5"
+    },
+    {
+      "id": "spo-ds-15",
+      "type": "otazka",
+      "cat": "Další sporty",
+      "q": "Jak se jmenuje nejslavnější americká basketbalová liga?",
+      "a": "NBA"
+    },
+    {
+      "id": "spo-ds-yn0",
+      "type": "anone",
+      "cat": "Další sporty",
+      "q": "Hraje se Wimbledon na antuce?",
+      "a": "NE – na trávě"
+    },
+    {
+      "id": "spo-ds-yn1",
+      "type": "anone",
+      "cat": "Další sporty",
+      "q": "Má tenista na podání dva pokusy?",
+      "a": "ANO"
+    },
+    {
+      "id": "spo-ds-yn2",
+      "type": "anone",
+      "cat": "Další sporty",
+      "q": "Je basketbalová obroučka ve výšce 3,05 m?",
+      "a": "ANO"
+    },
+    {
+      "id": "spo-ds-yn3",
+      "type": "anone",
+      "cat": "Další sporty",
+      "q": "Je ragbyový míč kulatý?",
+      "a": "NE – je oválný"
+    },
+    {
+      "id": "spo-cs-0",
+      "type": "otazka",
+      "cat": "Čeští sportovci",
+      "q": "Jakou přezdívku měl běžec Emil Zátopek?",
+      "a": "Česká lokomotiva"
+    },
+    {
+      "id": "spo-cs-1",
+      "type": "otazka",
+      "cat": "Čeští sportovci",
+      "q": "Ve kterém sportu získala Věra Čáslavská olympijská zlata?",
+      "a": "Ve sportovní gymnastice"
+    },
+    {
+      "id": "spo-cs-2",
+      "type": "otazka",
+      "cat": "Čeští sportovci",
+      "q": "Na jakém postu hrál fotbalista Petr Čech?",
+      "a": "Brankář"
+    },
+    {
+      "id": "spo-cs-3",
+      "type": "otazka",
+      "cat": "Čeští sportovci",
+      "q": "Za který italský klub hrál Pavel Nedvěd většinu kariéry?",
+      "a": "Juventus Turín"
+    },
+    {
+      "id": "spo-cs-4",
+      "type": "otazka",
+      "cat": "Čeští sportovci",
+      "q": "Jakou přezdívku má fotbalista Tomáš Rosický?",
+      "a": "Malý Mozart"
+    },
+    {
+      "id": "spo-cs-5",
+      "type": "otazka",
+      "cat": "Čeští sportovci",
+      "q": "Ve které disciplíně drží Barbora Špotáková světový rekord?",
+      "a": "V hodu oštěpem"
+    },
+    {
+      "id": "spo-cs-6",
+      "type": "otazka",
+      "cat": "Čeští sportovci",
+      "q": "Ve kterém sportu získal Lukáš Krpálek olympijská zlata?",
+      "a": "V judu"
+    },
+    {
+      "id": "spo-cs-7",
+      "type": "otazka",
+      "cat": "Čeští sportovci",
+      "q": "Ve kterém sportu závodila Kateřina Neumannová?",
+      "a": "V běhu na lyžích"
+    },
+    {
+      "id": "spo-cs-8",
+      "type": "otazka",
+      "cat": "Čeští sportovci",
+      "q": "Ve kterém sportu závodí Jiří Prskavec?",
+      "a": "Ve vodním slalomu"
+    },
+    {
+      "id": "spo-cs-9",
+      "type": "otazka",
+      "cat": "Čeští sportovci",
+      "q": "Ve kterém sportu hraje Tomáš Satoranský?",
+      "a": "Basketbal"
+    },
+    {
+      "id": "spo-cs-10",
+      "type": "otazka",
+      "cat": "Čeští sportovci",
+      "q": "Která česká tenistka byla v roce 2017 světovou jedničkou?",
+      "a": "Karolína Plíšková"
+    },
+    {
+      "id": "spo-cs-11",
+      "type": "otazka",
+      "cat": "Čeští sportovci",
+      "q": "Ve kterém sportu získal David Svoboda olympijské zlato?",
+      "a": "V moderním pětiboji"
+    },
+    {
+      "id": "spo-cs-12",
+      "type": "otazka",
+      "cat": "Čeští sportovci",
+      "q": "Ve kterém sportu závodí Josef Dostál?",
+      "a": "V rychlostní kanoistice"
+    },
+    {
+      "id": "spo-cs-13",
+      "type": "otazka",
+      "cat": "Čeští sportovci",
+      "q": "Ve kterém sportu závodil Roman Kreuziger?",
+      "a": "V silniční cyklistice"
+    },
+    {
+      "id": "spo-cs-14",
+      "type": "otazka",
+      "cat": "Čeští sportovci",
+      "q": "Ve kterém sportu získala Gabriela Koukalová olympijské medaile?",
+      "a": "V biatlonu"
+    },
+    {
+      "id": "spo-cs-15",
+      "type": "otazka",
+      "cat": "Čeští sportovci",
+      "q": "V jakém klubu NHL získal Jaromír Jágr dva Stanleyovy poháry?",
+      "a": "Pittsburgh Penguins"
+    },
+    {
+      "id": "spo-cs-yn0",
+      "type": "anone",
+      "cat": "Čeští sportovci",
+      "q": "Hrál Petr Čech za londýnskou Chelsea?",
+      "a": "ANO"
+    },
+    {
+      "id": "spo-cs-yn1",
+      "type": "anone",
+      "cat": "Čeští sportovci",
+      "q": "Je Martina Sáblíková hokejistka?",
+      "a": "NE – rychlobruslařka"
+    },
+    {
+      "id": "spo-cs-yn2",
+      "type": "anone",
+      "cat": "Čeští sportovci",
+      "q": "Získal Jan Železný tři olympijská zlata?",
+      "a": "ANO – 1992, 1996 a 2000"
+    },
+    {
+      "id": "spo-cs-yn3",
+      "type": "anone",
+      "cat": "Čeští sportovci",
+      "q": "Byl Emil Zátopek skokan do výšky?",
+      "a": "NE – byl vytrvalec"
+    }
+  ]
+}

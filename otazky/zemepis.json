@@ -1,0 +1,706 @@
+{
+  "id": "zemepis",
+  "name": "Zeměpis",
+  "questions": [
+    {
+      "id": "zem-cz-0",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Která hora je nejvyšší v Česku?",
+      "a": "Sněžka (1 603 m)"
+    },
+    {
+      "id": "zem-cz-1",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Která je nejdelší řeka tekoucí celá na území Česka?",
+      "a": "Vltava"
+    },
+    {
+      "id": "zem-cz-2",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Kolik krajů má Česko včetně Prahy?",
+      "a": "14"
+    },
+    {
+      "id": "zem-cz-3",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Jak se jmenuje největší rybník v Česku?",
+      "a": "Rožmberk"
+    },
+    {
+      "id": "zem-cz-4",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Kde je nejníže položené místo Česka?",
+      "a": "Hladina Labe u Hřenska (115 m n. m.)"
+    },
+    {
+      "id": "zem-cz-5",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Jak se jmenuje nejhlubší propast v Česku?",
+      "a": "Hranická propast"
+    },
+    {
+      "id": "zem-cz-6",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "S kolika státy sousedí Česko?",
+      "a": "Se čtyřmi"
+    },
+    {
+      "id": "zem-cz-7",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Se kterým státem má Česko nejdelší společnou hranici?",
+      "a": "S Německem"
+    },
+    {
+      "id": "zem-cz-8",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Ve kterém pohoří leží Sněžka?",
+      "a": "Krkonoše"
+    },
+    {
+      "id": "zem-cz-9",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "U kterého města se Vltava vlévá do Labe?",
+      "a": "Mělník"
+    },
+    {
+      "id": "zem-cz-10",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Ve kterém lázeňském městě najdeme pramen Vřídlo?",
+      "a": "Karlovy Vary"
+    },
+    {
+      "id": "zem-cz-11",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Jak se jmenuje největší přírodní jezero v Česku?",
+      "a": "Černé jezero (Šumava)"
+    },
+    {
+      "id": "zem-cz-12",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Který je nejstarší národní park v Česku?",
+      "a": "Krkonošský národní park (1963)"
+    },
+    {
+      "id": "zem-cz-13",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Kolik národních parků má Česko?",
+      "a": "5"
+    },
+    {
+      "id": "zem-cz-14",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Do kterých tří moří odtéká voda z Česka?",
+      "a": "Severního, Baltského a Černého"
+    },
+    {
+      "id": "zem-cz-15",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Které město je sídlem kraje Vysočina?",
+      "a": "Jihlava"
+    },
+    {
+      "id": "zem-cz-16",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Ve kterém národním parku stojí Pravčická brána?",
+      "a": "České Švýcarsko"
+    },
+    {
+      "id": "zem-cz-17",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Která velká řeka protéká Ostravou?",
+      "a": "Odra (a Ostravice)"
+    },
+    {
+      "id": "zem-cz-18",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Se kterými dvěma státy sousedí Šumava?",
+      "a": "S Německem a Rakouskem"
+    },
+    {
+      "id": "zem-cz-19",
+      "type": "otazka",
+      "cat": "Česko",
+      "q": "Které město je sídlem Jihomoravského kraje?",
+      "a": "Brno"
+    },
+    {
+      "id": "zem-cz-yn0",
+      "type": "anone",
+      "cat": "Česko",
+      "q": "Je Sněžka vyšší než 1 600 m?",
+      "a": "ANO"
+    },
+    {
+      "id": "zem-cz-yn1",
+      "type": "anone",
+      "cat": "Česko",
+      "q": "Sousedí Česko s Maďarskem?",
+      "a": "NE"
+    },
+    {
+      "id": "zem-cz-yn2",
+      "type": "anone",
+      "cat": "Česko",
+      "q": "Vlévá se řeka Morava do Dunaje?",
+      "a": "ANO"
+    },
+    {
+      "id": "zem-cz-yn3",
+      "type": "anone",
+      "cat": "Česko",
+      "q": "Je Lipno rozlohou největší přehradní nádrží v Česku?",
+      "a": "ANO"
+    },
+    {
+      "id": "zem-cz-yn4",
+      "type": "anone",
+      "cat": "Česko",
+      "q": "Má Ostrava víc obyvatel než Brno?",
+      "a": "NE – Brno je druhé největší město"
+    },
+    {
+      "id": "zem-eu-0",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Jak se jmenuje hlavní město Slovenska?",
+      "a": "Bratislava"
+    },
+    {
+      "id": "zem-eu-1",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Která je nejdelší řeka Evropy?",
+      "a": "Volha"
+    },
+    {
+      "id": "zem-eu-2",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Která hora je nejvyšší v Alpách?",
+      "a": "Mont Blanc"
+    },
+    {
+      "id": "zem-eu-3",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Která hora se obvykle uvádí jako nejvyšší v Evropě?",
+      "a": "Elbrus (Kavkaz)"
+    },
+    {
+      "id": "zem-eu-4",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Který je nejmenší stát světa?",
+      "a": "Vatikán"
+    },
+    {
+      "id": "zem-eu-5",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Jak se jmenuje hlavní město Portugalska?",
+      "a": "Lisabon"
+    },
+    {
+      "id": "zem-eu-6",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Jmenuj aspoň tři hlavní města, kterými protéká Dunaj.",
+      "a": "Vídeň, Bratislava, Budapešť, Bělehrad"
+    },
+    {
+      "id": "zem-eu-7",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Který je největší ostrov ve Středozemním moři?",
+      "a": "Sicílie"
+    },
+    {
+      "id": "zem-eu-8",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Kolik členských států má Evropská unie?",
+      "a": "27"
+    },
+    {
+      "id": "zem-eu-9",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Jak se jmenuje hlavní město Norska?",
+      "a": "Oslo"
+    },
+    {
+      "id": "zem-eu-10",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Jak se nazývají úzké a hluboké mořské zálivy typické pro Norsko?",
+      "a": "Fjordy"
+    },
+    {
+      "id": "zem-eu-11",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Jak se jmenuje průliv mezi Velkou Británií a Francií?",
+      "a": "Lamanšský průliv"
+    },
+    {
+      "id": "zem-eu-12",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Které pohoří odděluje Španělsko od Francie?",
+      "a": "Pyreneje"
+    },
+    {
+      "id": "zem-eu-13",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Jak se jmenuje hlavní město Švýcarska?",
+      "a": "Bern"
+    },
+    {
+      "id": "zem-eu-14",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Jak se jmenuje činná sopka na Sicílii?",
+      "a": "Etna"
+    },
+    {
+      "id": "zem-eu-15",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Které zemi se přezdívá země tisíců jezer?",
+      "a": "Finsko"
+    },
+    {
+      "id": "zem-eu-16",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Jak se jmenuje hlavní město Chorvatska?",
+      "a": "Záhřeb"
+    },
+    {
+      "id": "zem-eu-17",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Jakou měnou se platí ve Švédsku?",
+      "a": "Švédskou korunou"
+    },
+    {
+      "id": "zem-eu-18",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Na kterém poloostrově leží Španělsko a Portugalsko?",
+      "a": "Pyrenejský poloostrov"
+    },
+    {
+      "id": "zem-eu-19",
+      "type": "otazka",
+      "cat": "Evropa",
+      "q": "Které je nejlidnatější město Evropské unie?",
+      "a": "Berlín"
+    },
+    {
+      "id": "zem-eu-yn0",
+      "type": "anone",
+      "cat": "Evropa",
+      "q": "Je Londýn hlavním městem Skotska?",
+      "a": "NE – Edinburgh"
+    },
+    {
+      "id": "zem-eu-yn1",
+      "type": "anone",
+      "cat": "Evropa",
+      "q": "Platí se v Polsku eurem?",
+      "a": "NE – zlotým"
+    },
+    {
+      "id": "zem-eu-yn2",
+      "type": "anone",
+      "cat": "Evropa",
+      "q": "Je Island členem Evropské unie?",
+      "a": "NE"
+    },
+    {
+      "id": "zem-eu-yn3",
+      "type": "anone",
+      "cat": "Evropa",
+      "q": "Protéká Paříží řeka Seina?",
+      "a": "ANO"
+    },
+    {
+      "id": "zem-eu-yn4",
+      "type": "anone",
+      "cat": "Evropa",
+      "q": "Je Istanbul hlavním městem Turecka?",
+      "a": "NE – Ankara"
+    },
+    {
+      "id": "zem-sv-0",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Která hora je nejvyšší na světě?",
+      "a": "Mount Everest (8 849 m)"
+    },
+    {
+      "id": "zem-sv-1",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Která řeka se obvykle uvádí jako nejdelší na světě?",
+      "a": "Nil (některá měření uvádějí Amazonku)"
+    },
+    {
+      "id": "zem-sv-2",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Který oceán je největší?",
+      "a": "Tichý oceán"
+    },
+    {
+      "id": "zem-sv-3",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Který stát je rozlohou největší na světě?",
+      "a": "Rusko"
+    },
+    {
+      "id": "zem-sv-4",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Který stát má nejvíc obyvatel?",
+      "a": "Indie"
+    },
+    {
+      "id": "zem-sv-5",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Jak se jmenuje hlavní město Austrálie?",
+      "a": "Canberra"
+    },
+    {
+      "id": "zem-sv-6",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Jak se jmenuje hlavní město Kanady?",
+      "a": "Ottawa"
+    },
+    {
+      "id": "zem-sv-7",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Jak se jmenuje hlavní město Brazílie?",
+      "a": "Brasília"
+    },
+    {
+      "id": "zem-sv-8",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Jak se jmenuje největší horká poušť světa?",
+      "a": "Sahara"
+    },
+    {
+      "id": "zem-sv-9",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Jak se jmenuje nejvyšší vodopád světa?",
+      "a": "Salto Ángel (Venezuela)"
+    },
+    {
+      "id": "zem-sv-10",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Jak se jmenuje nejhlubší místo světového oceánu?",
+      "a": "Mariánský příkop"
+    },
+    {
+      "id": "zem-sv-11",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Který je největší ostrov světa?",
+      "a": "Grónsko"
+    },
+    {
+      "id": "zem-sv-12",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Která hora je nejvyšší v Africe?",
+      "a": "Kilimandžáro"
+    },
+    {
+      "id": "zem-sv-13",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Které je nejdelší pohoří světa?",
+      "a": "Andy"
+    },
+    {
+      "id": "zem-sv-14",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Které jezero je rozlohou největší na světě?",
+      "a": "Kaspické moře"
+    },
+    {
+      "id": "zem-sv-15",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Které jezero je nejhlubší na světě?",
+      "a": "Bajkal"
+    },
+    {
+      "id": "zem-sv-16",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Ve kterém státě leží Machu Picchu?",
+      "a": "Peru"
+    },
+    {
+      "id": "zem-sv-17",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Který průplav spojuje Atlantský a Tichý oceán?",
+      "a": "Panamský průplav"
+    },
+    {
+      "id": "zem-sv-18",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Jak se jmenuje hlavní město Egypta?",
+      "a": "Káhira"
+    },
+    {
+      "id": "zem-sv-19",
+      "type": "otazka",
+      "cat": "Svět",
+      "q": "Jak se jmenuje hlavní město Japonska?",
+      "a": "Tokio"
+    },
+    {
+      "id": "zem-sv-yn0",
+      "type": "anone",
+      "cat": "Svět",
+      "q": "Je Sydney hlavním městem Austrálie?",
+      "a": "NE – Canberra"
+    },
+    {
+      "id": "zem-sv-yn1",
+      "type": "anone",
+      "cat": "Svět",
+      "q": "Je Antarktida kontinent?",
+      "a": "ANO"
+    },
+    {
+      "id": "zem-sv-yn2",
+      "type": "anone",
+      "cat": "Svět",
+      "q": "Leží Mount Everest na hranici Nepálu a Číny?",
+      "a": "ANO"
+    },
+    {
+      "id": "zem-sv-yn3",
+      "type": "anone",
+      "cat": "Svět",
+      "q": "Spojuje Suezský průplav Středozemní a Rudé moře?",
+      "a": "ANO"
+    },
+    {
+      "id": "zem-sv-yn4",
+      "type": "anone",
+      "cat": "Svět",
+      "q": "Je Grónsko samostatný stát?",
+      "a": "NE – patří k Dánskému království"
+    },
+    {
+      "id": "zem-pm-0",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Jak se jmenuje pomyslná čára, která dělí Zemi na severní a jižní polokouli?",
+      "a": "Rovník"
+    },
+    {
+      "id": "zem-pm-1",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Kterým místem v Londýně prochází nultý poledník?",
+      "a": "Greenwich"
+    },
+    {
+      "id": "zem-pm-2",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Na kolik základních časových pásem je Země rozdělena?",
+      "a": "24"
+    },
+    {
+      "id": "zem-pm-3",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Kolik metrů ve skutečnosti odpovídá 1 cm na mapě s měřítkem 1 : 50 000?",
+      "a": "500 m"
+    },
+    {
+      "id": "zem-pm-4",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Ve které vrstvě atmosféry probíhá počasí?",
+      "a": "Troposféra"
+    },
+    {
+      "id": "zem-pm-5",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Jak se nazývá roztavená hornina pod zemským povrchem?",
+      "a": "Magma"
+    },
+    {
+      "id": "zem-pm-6",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Jak se nazývá roztavená hornina, která vyteče na povrch?",
+      "a": "Láva"
+    },
+    {
+      "id": "zem-pm-7",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Jak se nazývá teorie o pohybu litosférických desek?",
+      "a": "Desková tektonika"
+    },
+    {
+      "id": "zem-pm-8",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Jakým přístrojem se měří tlak vzduchu?",
+      "a": "Barometrem"
+    },
+    {
+      "id": "zem-pm-9",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "V jakých jednotkách se v předpovědi počasí udává tlak vzduchu?",
+      "a": "V hektopascalech (hPa)"
+    },
+    {
+      "id": "zem-pm-10",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Čím je způsobené střídání ročních období?",
+      "a": "Sklonem zemské osy (asi 23,5°)"
+    },
+    {
+      "id": "zem-pm-11",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Za jak dlouho oběhne Země kolem Slunce?",
+      "a": "Asi za 365,25 dne"
+    },
+    {
+      "id": "zem-pm-12",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Jak se nazývá čára na mapě spojující místa se stejnou nadmořskou výškou?",
+      "a": "Vrstevnice"
+    },
+    {
+      "id": "zem-pm-13",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Jak se nazývá den, kdy jsou den a noc stejně dlouhé?",
+      "a": "Rovnodennost"
+    },
+    {
+      "id": "zem-pm-14",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Co nejčastěji způsobuje vlnu tsunami?",
+      "a": "Zemětřesení pod mořským dnem"
+    },
+    {
+      "id": "zem-pm-15",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Jak se jmenuje teplý mořský proud, který ohřívá západní Evropu?",
+      "a": "Golfský proud"
+    },
+    {
+      "id": "zem-pm-16",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Jak se jmenuje obratník na severní polokouli?",
+      "a": "Obratník Raka"
+    },
+    {
+      "id": "zem-pm-17",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Jak se nazývá pás sopek a zemětřesení kolem Tichého oceánu?",
+      "a": "Pacifický ohnivý kruh"
+    },
+    {
+      "id": "zem-pm-18",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Co znamená zkratka GPS?",
+      "a": "Global Positioning System"
+    },
+    {
+      "id": "zem-pm-19",
+      "type": "otazka",
+      "cat": "Planeta a mapy",
+      "q": "Od které čáry se měří zeměpisná šířka?",
+      "a": "Od rovníku"
+    },
+    {
+      "id": "zem-pm-yn0",
+      "type": "anone",
+      "cat": "Planeta a mapy",
+      "q": "Je magnetický severní pól totéž co zeměpisný severní pól?",
+      "a": "NE"
+    },
+    {
+      "id": "zem-pm-yn1",
+      "type": "anone",
+      "cat": "Planeta a mapy",
+      "q": "Je léto na severní i jižní polokouli ve stejnou dobu?",
+      "a": "NE – je to opačně"
+    },
+    {
+      "id": "zem-pm-yn2",
+      "type": "anone",
+      "cat": "Planeta a mapy",
+      "q": "Udává zeměpisná délka polohu na východ nebo západ od nultého poledníku?",
+      "a": "ANO"
+    },
+    {
+      "id": "zem-pm-yn3",
+      "type": "anone",
+      "cat": "Planeta a mapy",
+      "q": "Otočí se Země kolem své osy přibližně jednou za 24 hodin?",
+      "a": "ANO"
+    },
+    {
+      "id": "zem-pm-yn4",
+      "type": "anone",
+      "cat": "Planeta a mapy",
+      "q": "Je břeh Mrtvého moře nejníže položeným místem na souši?",
+      "a": "ANO"
+    }
+  ]
+}

@@ -242,7 +242,6 @@
   </div>
 </div>
 
-<script src="js/otazky.js"></script>
 <script src="js/databaze.js"></script>
 <script src="js/deska.js"></script>
 <script src="js/spravce.js"></script>
@@ -477,7 +476,8 @@ function finish(owner) {
   const before = result().winner;
   game.owner[round.cell] = owner;
   const cell = round.cell;
-  game.turn = other(round.team);
+  // kdo získá pole, předává tah soupeři; u černého pole se tahy prostě střídají
+  game.turn = owner === 1 || owner === 2 ? other(owner) : other(round.team);
   timerClear(); showAnsProj = false;
   const { winner } = result();
   board.pop(cell);
@@ -725,9 +725,11 @@ function ngSummary() {
   const reset = $('ngReset').checked;
   const cnt = kind => pool(kind, ngOff).filter(q => reset || !(q.id in used)).length;
   const n = cnt('otazka'), y = cnt('anone');
-  const warn = n < 28 || y < 3;
+  const offline = Otazky.status().mode === 'offline';
+  const warn = n < 28 || y < 3 || offline;
   $('ngSum').innerHTML = `Ve hře bude <b>${n}</b> běžných a <b>${y}</b> ANO / NE otázek.` +
-    (warn ? ` ⚠ Na celou desku (28 polí) se hodí aspoň 28 běžných a pár ANO / NE otázek.` : '');
+    (n < 28 || y < 3 ? ` ⚠ Na celou desku (28 polí) se hodí aspoň 28 běžných a pár ANO / NE otázek.` : '') +
+    (offline ? `<br>⚠ Server neběží – otázky jsou kopie z minula. Aktuální otázky ze složky otazky/ načte hra spuštěná přes <b>spustit.bat</b>.` : '');
   $('ngSum').classList.toggle('warn', warn);
   $('ngStart').disabled = n === 0;
 }

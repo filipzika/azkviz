@@ -16,14 +16,14 @@ const Spravce = (() => {
       <div class="head">
         <h2>Správa otázek</h2>
         <div class="row">
-          <button class="btn" id="spImport" title="Načte témata a otázky ze souboru .json">⭳ Import</button>
-          <button class="btn" id="spExportAll" title="Uloží všechna témata do souboru .json">⭱ Export vše</button>
-          <button class="btn" id="spExportJs" title="Soubor pro nahrazení js/otazky.js v repozitáři">⭱ Export jako otazky.js</button>
-          <button class="btn red" id="spReset" title="Smaže všechny úpravy a vrátí otázky z js/otazky.js">Obnovit výchozí</button>
+          <button class="btn" id="spImport" title="Každý importovaný soubor se uloží jako nové téma do složky otazky/ a odešle na GitHub">⭳ Import</button>
+          <button class="btn" id="spExportAll" title="Uloží všechna témata do jednoho souboru .json (záloha)">⭱ Export vše</button>
+          <button class="grey" id="spReload" title="Znovu načte otázky ze složky otazky/">⟳ Načíst znovu</button>
           <button class="grey" data-close>Zavřít<kbd>Esc</kbd></button>
         </div>
       </div>
-      <input type="file" id="spFile" accept=".json,application/json" hidden>
+      <div class="sp-status" id="spStatus"></div>
+      <input type="file" id="spFile" accept=".json,application/json" multiple hidden>
       <div class="sp-body">
         <aside>
           <div class="sp-themes" id="spThemes"></div>
@@ -32,6 +32,7 @@ const Spravce = (() => {
         <section id="spMain">
           <div class="sp-theme-head">
             <input id="spThemeName" title="Název tématu – uloží se po opuštění pole">
+            <code id="spThemeFile" title="Soubor, ve kterém je téma uložené"></code>
             <button class="grey" id="spExportTheme">⭱ Export tématu</button>
             <button class="btn red" id="spDelTheme">Smazat téma</button>
           </div>
@@ -84,8 +85,31 @@ const Spravce = (() => {
   const $ = id => document.getElementById(id);
   $('mSpravce').querySelector('[data-close]').onclick = close;
 
+  // ---------- stav ukládání ----------
+  function renderStatus() {
+    const s = Otazky.status(), el = $('spStatus');
+    let cls = 'ok', text;
+    if (s.mode === 'nacitam') { cls = 'wait'; text = 'Načítám otázky ze složky otazky/…'; }
+    else if (s.mode === 'offline') {
+      cls = 'bad';
+      text = 'Server neběží – otázky jsou jen pro čtení (kopie z minula). Pro úpravy a import spusť hru přes <b>spustit.bat</b>.';
+    } else if (s.error) { cls = 'bad'; text = esc(s.error); }
+    else if (s.pending) { cls = 'wait'; text = 'Ukládám do souborů…'; }
+    else if (s.git) {
+      cls = { ok: 'ok', ceka: 'wait', chyba: 'bad', off: 'wait' }[s.git.stav] || 'ok';
+      text = (s.git.stav === 'ok' && !s.git.cas ? 'Otázky jsou ve složce otazky/ (každé téma = 1 soubor), změny se ukládají na GitHub.' : esc(s.git.zprava))
+        + (s.git.cas ? ` <small>${esc(s.git.cas)}</small>` : '');
+    } else text = 'Otázky jsou ve složce otazky/.';
+    el.className = 'sp-status ' + cls;
+    el.innerHTML = text;
+    const ro = !Otazky.canEdit();
+    $('mSpravce').querySelectorAll('#spMain input, #spMain textarea, #spMain select, #spMain button, #spAddTheme, #spImport')
+      .forEach(x => { if (!x.closest('.sp-filter') && x.id !== 'spExportTheme') x.disabled = ro; });
+  }
+
   // ---------- vykreslení ----------
   function render() {
+    renderStatus();
     const themes = Otazky.themes();
     if (!themes.find(t => t.id === cur)) cur = themes[0]?.id || null;
     const used = opts.getUsed();
@@ -129,6 +153,8 @@ const Spravce = (() => {
       if (q && confirm(`Smazat otázku?\n\n${q.q}`)) { if (editId === q.id) cancelEdit(); Otazky.deleteQuestion(q.id); }
     });
     $('spRows').querySelectorAll('[data-unuse]').forEach(b => b.onclick = () => { opts.unuse(b.dataset.unuse); render(); });
+    if (!Otazky.canEdit()) $('spRows').querySelectorAll('[data-edit],[data-del]').forEach(b => b.disabled = true);
+    $('spThemeFile').textContent = t.file ? `otazky/${t.file}` : '';
   }
 
   // ---------- formulář ----------
@@ -203,7 +229,7 @@ const Spravce = (() => {
   $('spThemeName').onchange = () => Otazky.renameTheme(cur, $('spThemeName').value);
   $('spDelTheme').onclick = () => {
     const t = Otazky.theme(cur);
-    if (!t || !confirm(`Opravdu smazat téma „${t.name}“ se všemi ${t.questions.length} otázkami?\n\nTip: nejdřív si ho můžeš uložit tlačítkem Export tématu.`)) return;
+    if (!t || !confirm(`Opravdu smazat téma „${t.name}“ se všemi ${t.questions.length} otázkami?\n\nSmaže se soubor otazky/${t.file} (i na GitHubu – v historii gitu zůstane).`)) return;
     Otazky.deleteTheme(cur); cur = null; cancelEdit();
   };
 
@@ -222,20 +248,21 @@ const Spravce = (() => {
   }
   const slug = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'tema';
   $('spExportAll').onclick = () => download('hexkviz-otazky.json', JSON.stringify(Otazky.exportData(), null, 2), 'application/json');
-  $('spExportTheme').onclick = () => { const t = Otazky.theme(cur); download(`tema-${slug(t.name)}.json`, JSON.stringify(Otazky.exportData(cur), null, 2), 'application/json'); };
-  $('spExportJs').onclick = () => download('otazky.js', Otazky.toJsFile(), 'text/javascript');
+  $('spExportTheme').onclick = () => { const t = Otazky.theme(cur); download(`${slug(t.name)}.json`, JSON.stringify(Otazky.exportData(cur), null, 2), 'application/json'); };
+  $('spReload').onclick = () => Otazky.reload();
   $('spImport').onclick = () => $('spFile').click();
   $('spFile').onchange = async () => {
-    const file = $('spFile').files[0]; $('spFile').value = '';
-    if (!file) return;
-    try {
-      const r = Otazky.importData(JSON.parse(await file.text()));
-      alert(`Import hotov: ${r.themes} nových témat, ${r.questions} nových otázek (existující otázky se stejným ID byly aktualizovány).`);
-    } catch (err) { alert('Soubor se nepodařilo načíst: ' + err.message); }
-  };
-  $('spReset').onclick = () => {
-    if (!confirm('Opravdu zahodit všechny úpravy, vlastní témata a otázky a vrátit výchozí otázky z js/otazky.js?\n\nTip: nejdřív si vše ulož přes Export vše.')) return;
-    Otazky.resetDefaults(); cur = null; cancelEdit();
+    const files = [...$('spFile').files]; $('spFile').value = '';
+    const done = [], bad = [];
+    for (const file of files) {
+      try { done.push(...Otazky.importData(JSON.parse(await file.text()), file.name)); }
+      catch (err) { bad.push(`${file.name}: ${err.message}`); }
+    }
+    if (done.length) cur = Otazky.themes().find(t => t.file === done[done.length - 1].file)?.id || cur;
+    render();
+    alert((done.length ? 'Přidaná témata (každé jako nový soubor, odešle se na GitHub):\n'
+      + done.map(d => `• ${d.name} – ${d.questions} otázek → otazky/${d.file}`).join('\n') : '')
+      + (bad.length ? `${done.length ? '\n\n' : ''}Nepodařilo se načíst:\n${bad.join('\n')}` : ''));
   };
 
   Otazky.onChange(() => { if ($('mSpravce').classList.contains('open')) render(); });

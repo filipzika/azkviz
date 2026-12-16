@@ -1,73 +1,130 @@
 /* ==========================================================
    Databáze otázek.
-   Pracovní kopie je v localStorage prohlížeče, výchozí otázky
-   z js/otazky.js se do ní automaticky doplňují (kromě smazaných).
+   Zdrojem jsou soubory otazky/*.json (jedno téma = jeden soubor),
+   které čte a zapisuje lokální server (server.py / spustit.bat).
+   Server změny commitne a pošle na GitHub.
+   V prohlížeči je jen kopie pro případ, že server neběží – pak
+   jdou otázky jen číst, ne upravovat.
    ========================================================== */
 const Otazky = (() => {
-  const KEY = 'azkviz-otazky-db';
+  const CACHE = 'azkviz-otazky-cache';
   const TYPES = { otazka: 'Běžná', anone: 'ANO / NE' };
-  let db = { themes: [], deleted: [] };
+  let list = [];                 // [{ id, name, file, questions }]
+  let mode = 'nacitam';          // 'nacitam' | 'server' | 'offline'
+  let git = null;                // stav ukládání na GitHub ze serveru
+  let error = '';                // poslední chyba zápisu
+  let pending = 0;               // rozběhnuté zápisy
   const listeners = [];
+  const canServe = /^https?:$/.test(location.protocol);
 
   const clone = o => JSON.parse(JSON.stringify(o));
   const newId = p => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const slug = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'tema';
+  const notify = () => listeners.forEach(f => f());
 
-  function load() {
-    let saved = null;
-    try { saved = JSON.parse(localStorage.getItem(KEY)); } catch {}
-    db = saved && Array.isArray(saved.themes) ? saved : { themes: [], deleted: [] };
-    db.deleted ||= [];
-    if (mergeDefaults()) persist();
+  // ---------- načtení ----------
+  function fromCache() {
+    try { const c = JSON.parse(localStorage.getItem(CACHE)); if (Array.isArray(c)) list = c; } catch {}
+  }
+  function toCache() { try { localStorage.setItem(CACHE, JSON.stringify(list)); } catch {} }
+
+  async function reload() {
+    if (!canServe) { mode = 'offline'; return notify(); }
+    try {
+      const r = await fetch('api/otazky', { cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      const data = await r.json();
+      list = data.soubory.filter(s => s.data && Array.isArray(s.data.questions)).map(s => ({
+        id: s.data.id || s.soubor.replace(/\.json$/, ''),
+        name: s.data.name || s.soubor,
+        file: s.soubor,
+        questions: s.data.questions,
+      }));
+      const broken = data.soubory.filter(s => s.chyba).map(s => s.soubor);
+      error = broken.length ? `Nepodařilo se načíst: ${broken.join(', ')}` : '';
+      git = data.git; mode = 'server'; toCache();
+    } catch { mode = 'offline'; }
+    notify();
   }
 
-  // Doplní výchozí témata a otázky, které v databázi chybí a nebyly smazány.
-  function mergeDefaults() {
-    if (typeof VYCHOZI_TEMATA === 'undefined') return false;
-    const del = new Set(db.deleted);
-    const have = new Set(db.themes.flatMap(t => t.questions.map(q => q.id)));
-    let changed = false;
-    for (const t of VYCHOZI_TEMATA) {
-      let th = db.themes.find(x => x.id === t.id);
-      if (!th) {
-        if (del.has(t.id)) continue;
-        th = { id: t.id, name: t.name, questions: [] };
-        db.themes.push(th); changed = true;
-      }
-      for (const q of t.questions)
-        if (!have.has(q.id) && !del.has(q.id)) { th.questions.push(clone(q)); changed = true; }
-    }
-    return changed;
+  // ---------- zápis na server ----------
+  async function call(method, file, body) {
+    pending++; notify();
+    try {
+      const r = await fetch('api/otazky/' + encodeURIComponent(file), {
+        method, headers: { 'Content-Type': 'application/json' },
+        body: body ? JSON.stringify(body) : undefined,
+      });
+      const res = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(res.chyba || r.status);
+      git = res.git || git; error = '';
+      watchGit();
+    } catch (e) {
+      error = `Uložení ${file} selhalo (${e.message}). Běží server (spustit.bat)?`;
+    } finally { pending--; notify(); }
+  }
+  const writeTheme = t => call('PUT', t.file, { id: t.id, name: t.name, questions: t.questions });
+
+  let gitTimer = null;
+  function watchGit() {
+    clearTimeout(gitTimer);
+    if (git?.stav !== 'ceka') return;
+    gitTimer = setTimeout(async () => {
+      try { git = (await (await fetch('api/stav', { cache: 'no-store' })).json()).git; notify(); } catch {}
+      watchGit();
+    }, 1500);
   }
 
-  function persist() { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch {} }
-  function save() { persist(); listeners.forEach(f => f()); }
-  addEventListener('storage', e => { if (e.key === KEY) { load(); listeners.forEach(f => f()); } });
+  const canEdit = () => mode === 'server';
+  function changed(...ts) {
+    if (!canEdit()) return false;
+    toCache(); notify();
+    ts.filter(Boolean).forEach(writeTheme);
+    return true;
+  }
+  function uniqueFile(base) {
+    const used = new Set(list.map(t => t.file));
+    let name = `${slug(base)}.json`, n = 2;
+    while (used.has(name)) name = `${slug(base)}-${n++}.json`;
+    return name;
+  }
+  function uniqueName(name) {
+    const used = new Set(list.map(t => t.name));
+    let out = name, n = 2;
+    while (used.has(out)) out = `${name} (${n++})`;
+    return out;
+  }
 
-  const theme = id => db.themes.find(t => t.id === id);
+  addEventListener('storage', e => { if (e.key === CACHE) { fromCache(); notify(); } });
+
+  const theme = id => list.find(t => t.id === id);
   function locate(qid) {
-    for (const t of db.themes) { const i = t.questions.findIndex(q => q.id === qid); if (i >= 0) return { t, i, q: t.questions[i] }; }
+    for (const t of list) { const i = t.questions.findIndex(q => q.id === qid); if (i >= 0) return { t, i, q: t.questions[i] }; }
     return null;
   }
 
   // ---------- čtení ----------
-  const themes = () => db.themes;
-  const all = () => db.themes.flatMap(t => t.questions.map(q => ({ ...q, themeId: t.id, themeName: t.name })));
+  const themes = () => list;
+  const all = () => list.flatMap(t => t.questions.map(q => ({ ...q, themeId: t.id, themeName: t.name })));
   function cats(themeId) {
-    const qs = themeId ? (theme(themeId)?.questions || []) : db.themes.flatMap(t => t.questions);
+    const qs = themeId ? (theme(themeId)?.questions || []) : list.flatMap(t => t.questions);
     return [...new Set(qs.map(q => q.cat).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'cs'));
   }
   const isYesNo = a => /^\s*(ANO|NE)\b/i.test(a);
 
   // ---------- témata ----------
   function addTheme(name) {
-    const t = { id: newId('t'), name: name.trim() || 'Nové téma', questions: [] };
-    db.themes.push(t); save(); return t.id;
+    if (!canEdit()) return null;
+    name = uniqueName(name.trim() || 'Nové téma');
+    const t = { id: newId('t'), name, file: uniqueFile(name), questions: [] };
+    list.push(t); changed(t); return t.id;
   }
-  function renameTheme(id, name) { const t = theme(id); if (t && name.trim()) { t.name = name.trim(); save(); } }
+  function renameTheme(id, name) { const t = theme(id); if (t && name.trim() && canEdit()) { t.name = name.trim(); changed(t); } }
   function deleteTheme(id) {
-    const t = theme(id); if (!t) return;
-    db.deleted.push(id, ...t.questions.map(q => q.id));
-    db.themes = db.themes.filter(x => x !== t); save();
+    const t = theme(id); if (!t || !canEdit()) return;
+    list = list.filter(x => x !== t); toCache(); notify();
+    call('DELETE', t.file);
   }
 
   // ---------- otázky ----------
@@ -75,74 +132,58 @@ const Otazky = (() => {
     return { type: f.type === 'anone' ? 'anone' : 'otazka', cat: (f.cat || '').trim() || 'Obecné', q: (f.q || '').trim(), a: (f.a || '').trim() };
   }
   function addQuestion(themeId, f) {
-    const t = theme(themeId); if (!t) return null;
+    const t = theme(themeId); if (!t || !canEdit()) return null;
     const q = { id: newId('q'), ...normalize(f) };
-    t.questions.push(q); save(); return q.id;
+    t.questions.push(q); changed(t); return q.id;
   }
-  function addMany(themeId, list) {
-    const t = theme(themeId); if (!t) return 0;
-    for (const f of list) t.questions.push({ id: newId('q'), ...normalize(f) });
-    save(); return list.length;
+  function addMany(themeId, items) {
+    const t = theme(themeId); if (!t || !canEdit()) return 0;
+    for (const f of items) t.questions.push({ id: newId('q'), ...normalize(f) });
+    changed(t); return items.length;
   }
   function updateQuestion(qid, f, themeId) {
-    const loc = locate(qid); if (!loc) return;
+    const loc = locate(qid); if (!loc || !canEdit()) return;
     Object.assign(loc.q, normalize(f));
-    if (themeId && themeId !== loc.t.id && theme(themeId)) {
-      loc.t.questions.splice(loc.i, 1); theme(themeId).questions.push(loc.q);
-    }
-    save();
+    const target = themeId && themeId !== loc.t.id ? theme(themeId) : null;
+    if (target) { loc.t.questions.splice(loc.i, 1); target.questions.push(loc.q); }
+    changed(loc.t, target);
   }
   function deleteQuestion(qid) {
-    const loc = locate(qid); if (!loc) return;
-    loc.t.questions.splice(loc.i, 1); db.deleted.push(qid); save();
+    const loc = locate(qid); if (!loc || !canEdit()) return;
+    loc.t.questions.splice(loc.i, 1); changed(loc.t);
   }
 
   // ---------- import / export ----------
   function exportData(themeId) {
-    const ts = themeId ? [theme(themeId)] : db.themes;
-    return { format: 'hexkviz-otazky', version: 1, themes: clone(ts) };
+    const t = theme(themeId);
+    if (t) return { id: t.id, name: t.name, questions: clone(t.questions) };
+    return { format: 'hexkviz-otazky', version: 2, themes: list.map(x => ({ id: x.id, name: x.name, questions: clone(x.questions) })) };
   }
-  function importData(data) {
-    const ts = Array.isArray(data) ? data : data?.themes;
-    if (!Array.isArray(ts)) throw new Error('Soubor neobsahuje žádná témata.');
-    let nt = 0, nq = 0;
-    for (const t of ts) {
-      if (!t || !Array.isArray(t.questions)) continue;
-      let th = t.id && theme(t.id);
-      if (!th) { th = { id: t.id || newId('t'), name: t.name || 'Importované téma', questions: [] }; db.themes.push(th); nt++; }
-      db.deleted = db.deleted.filter(d => d !== th.id);
-      for (const q of t.questions) {
-        if (!q?.q) continue;
-        const id = q.id || newId('q');
-        const loc = locate(id);
-        if (loc) Object.assign(loc.q, normalize(q));
-        else { th.questions.push({ id, ...normalize(q) }); nq++; }
-        db.deleted = db.deleted.filter(d => d !== id);
-      }
+  // Každé importované téma se uloží jako nový soubor v otazky/.
+  function importData(data, fileName) {
+    if (!canEdit()) throw new Error('Import funguje jen při spuštění přes spustit.bat (server).');
+    const ts = Array.isArray(data) ? data : Array.isArray(data?.themes) ? data.themes
+      : Array.isArray(data?.questions) ? [data] : null;
+    if (!ts) throw new Error('Soubor neobsahuje žádné otázky.');
+    const ids = new Set(list.flatMap(t => t.questions.map(q => q.id)));
+    const created = [];
+    for (const src of ts) {
+      if (!src || !Array.isArray(src.questions)) continue;
+      const qs = src.questions.filter(q => q?.q).map(q => {
+        const id = q.id && !ids.has(q.id) ? q.id : newId('q');
+        ids.add(id);
+        return { id, ...normalize(q) };
+      });
+      if (!qs.length) continue;
+      const base = src.name || (fileName || 'Importované téma').replace(/\.json$/i, '');
+      const name = uniqueName(base);
+      const id = src.id && !theme(src.id) ? src.id : newId('t');
+      const t = { id, name, file: uniqueFile(name), questions: qs };
+      list.push(t); created.push(t);
     }
-    save();
-    return { themes: nt, questions: nq };
-  }
-  function resetDefaults() { db = { themes: [], deleted: [] }; mergeDefaults(); save(); }
-
-  // Vygeneruje obsah souboru js/otazky.js z aktuální databáze.
-  function toJsFile() {
-    const J = JSON.stringify;
-    let out = `/* ==========================================================
-   VÝCHOZÍ OTÁZKY
-   Témata → otázky. Typ 'otazka' = běžná otázka, 'anone' = otázka
-   ANO / NE pro černá pole (odpověď začíná ANO nebo NE).
-   Otázky se pohodlně upravují ve hře (Správa otázek). Tento soubor
-   lze přegenerovat tlačítkem „Exportovat jako otazky.js“.
-   ========================================================== */
-const VYCHOZI_TEMATA = [\n`;
-    for (const t of db.themes) {
-      out += `  {\n    id: ${J(t.id)},\n    name: ${J(t.name)},\n    questions: [\n`;
-      for (const q of t.questions)
-        out += `      { id: ${J(q.id)}, type: ${J(q.type)}, cat: ${J(q.cat)}, q: ${J(q.q)}, a: ${J(q.a)} },\n`;
-      out += `    ],\n  },\n`;
-    }
-    return out + `];\n`;
+    if (!created.length) throw new Error('Soubor neobsahuje žádné otázky.');
+    changed(...created);
+    return created.map(t => ({ name: t.name, file: t.file, questions: t.questions.length }));
   }
 
   // ---------- barvy okruhů ----------
@@ -154,12 +195,14 @@ const VYCHOZI_TEMATA = [\n`;
     return PALETTE[Math.abs(h) % PALETTE.length];
   }
 
-  load();
+  fromCache();
+  reload();
   return {
     TYPES, themes, theme, all, cats, isYesNo, find: id => locate(id)?.q,
     addTheme, renameTheme, deleteTheme,
     addQuestion, addMany, updateQuestion, deleteQuestion,
-    exportData, importData, resetDefaults, toJsFile, colorFor,
+    exportData, importData, colorFor, reload, canEdit,
+    status: () => ({ mode, git, error, pending }),
     onChange: f => listeners.push(f),
   };
 })();

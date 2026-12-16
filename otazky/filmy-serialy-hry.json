@@ -1,0 +1,706 @@
+{
+  "id": "filmy-serialy-hry",
+  "name": "Filmy, seriály a videohry",
+  "questions": [
+    {
+      "id": "fsh-f-0",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Kdo režíroval film Titanic z roku 1997?",
+      "a": "James Cameron"
+    },
+    {
+      "id": "fsh-f-1",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Jak se jmenuje měsíc, na kterém se odehrává film Avatar?",
+      "a": "Pandora"
+    },
+    {
+      "id": "fsh-f-2",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Který herec hrál kapitána Jacka Sparrowa v Pirátech z Karibiku?",
+      "a": "Johnny Depp"
+    },
+    {
+      "id": "fsh-f-3",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Jak se jmenuje škola čar a kouzel z Harryho Pottera?",
+      "a": "Bradavice"
+    },
+    {
+      "id": "fsh-f-4",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Kolik filmů má hlavní filmová řada Harryho Pottera?",
+      "a": "8"
+    },
+    {
+      "id": "fsh-f-5",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Kdo složil hudbu k původní trilogii Star Wars?",
+      "a": "John Williams"
+    },
+    {
+      "id": "fsh-f-6",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Kdo je otcem Luka Skywalkera?",
+      "a": "Darth Vader (Anakin Skywalker)"
+    },
+    {
+      "id": "fsh-f-7",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Jak se jmenuje lvíček, hlavní hrdina Lvího krále?",
+      "a": "Simba"
+    },
+    {
+      "id": "fsh-f-8",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Který film získal Oscara za nejlepší film na předávání v roce 2024?",
+      "a": "Oppenheimer"
+    },
+    {
+      "id": "fsh-f-9",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Kdo režíroval filmy Počátek, Interstellar a Oppenheimer?",
+      "a": "Christopher Nolan"
+    },
+    {
+      "id": "fsh-f-10",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Jak se jmenuje zelený zlobr z animovaného filmu studia DreamWorks?",
+      "a": "Shrek"
+    },
+    {
+      "id": "fsh-f-11",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Jak se jmenuje hora, ve které má Frodo zničit Jeden prsten?",
+      "a": "Hora osudu"
+    },
+    {
+      "id": "fsh-f-12",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Kdo napsal knihy, podle kterých vznikl Pán prstenů?",
+      "a": "J. R. R. Tolkien"
+    },
+    {
+      "id": "fsh-f-13",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Jak se jmenuje sněhulák z Ledového království?",
+      "a": "Olaf"
+    },
+    {
+      "id": "fsh-f-14",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Kdo hrál Iron Mana ve filmech Marvelu?",
+      "a": "Robert Downey Jr."
+    },
+    {
+      "id": "fsh-f-15",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Jak se jmenuje padouch, který ve filmech Avengers sbírá Kameny nekonečna?",
+      "a": "Thanos"
+    },
+    {
+      "id": "fsh-f-16",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Ve kterém městě působí Batman?",
+      "a": "Gotham (Gotham City)"
+    },
+    {
+      "id": "fsh-f-17",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Jakou pilulku si vezme Neo v Matrixu, aby poznal pravdu?",
+      "a": "Červenou"
+    },
+    {
+      "id": "fsh-f-18",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Kdo režíroval filmy Jurský park a E.T. – Mimozemšťan?",
+      "a": "Steven Spielberg"
+    },
+    {
+      "id": "fsh-f-19",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Který herec hrál Forresta Gumpa?",
+      "a": "Tom Hanks"
+    },
+    {
+      "id": "fsh-f-20",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Jak se jmenuje kovboj, hlavní postava filmu Toy Story?",
+      "a": "Woody"
+    },
+    {
+      "id": "fsh-f-21",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Jak se jmenuje rybka, kterou hledá její táta Marlin?",
+      "a": "Nemo"
+    },
+    {
+      "id": "fsh-f-22",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Pod jakým číslem vystupuje tajný agent James Bond?",
+      "a": "007"
+    },
+    {
+      "id": "fsh-f-23",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Ve kterém filmu se poprvé objevili Mimoni?",
+      "a": "Já, padouch (2010)"
+    },
+    {
+      "id": "fsh-f-24",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Jak se jmenuje pouštní planeta z filmu Duna?",
+      "a": "Arrakis"
+    },
+    {
+      "id": "fsh-f-25",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Který herec hraje Paula Atreida v Duně (2021)?",
+      "a": "Timothée Chalamet"
+    },
+    {
+      "id": "fsh-f-26",
+      "type": "otazka",
+      "cat": "Filmy",
+      "q": "Jak se jmenuje filmová série o pouličních závodech s Vinem Dieselem?",
+      "a": "Rychle a zběsile (Fast & Furious)"
+    },
+    {
+      "id": "fsh-f-yn0",
+      "type": "anone",
+      "cat": "Filmy",
+      "q": "Hrál Neo v Matrixu Keanu Reeves?",
+      "a": "ANO"
+    },
+    {
+      "id": "fsh-f-yn1",
+      "type": "anone",
+      "cat": "Filmy",
+      "q": "Je Shrek film studia Pixar?",
+      "a": "NE – je od DreamWorks"
+    },
+    {
+      "id": "fsh-f-yn2",
+      "type": "anone",
+      "cat": "Filmy",
+      "q": "Natočil film Titanic Steven Spielberg?",
+      "a": "NE – James Cameron"
+    },
+    {
+      "id": "fsh-f-yn3",
+      "type": "anone",
+      "cat": "Filmy",
+      "q": "Je Gandalf v Pánovi prstenů elf?",
+      "a": "NE – je to čaroděj"
+    },
+    {
+      "id": "fsh-f-yn4",
+      "type": "anone",
+      "cat": "Filmy",
+      "q": "Vydělal film Barbie (2023) přes miliardu dolarů?",
+      "a": "ANO"
+    },
+    {
+      "id": "fsh-f-yn5",
+      "type": "anone",
+      "cat": "Filmy",
+      "q": "Je Thor ve filmech Marvelu bůh hromu?",
+      "a": "ANO"
+    },
+    {
+      "id": "fsh-s-0",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Jak se jmenuje městečko, ve kterém se odehrává seriál Stranger Things?",
+      "a": "Hawkins"
+    },
+    {
+      "id": "fsh-s-1",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Jak se jmenuje dívka s nadpřirozenými schopnostmi ve Stranger Things?",
+      "a": "Jedenáctka (Eleven)"
+    },
+    {
+      "id": "fsh-s-2",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Jak se jmenuje temná paralelní dimenze ve Stranger Things?",
+      "a": "Vzhůru nohama (Upside Down)"
+    },
+    {
+      "id": "fsh-s-3",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Na kterém kontinentu se převážně odehrává Hra o trůny?",
+      "a": "Západozemí (Westeros)"
+    },
+    {
+      "id": "fsh-s-4",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Ke kterému rodu patří Daenerys ve Hře o trůny?",
+      "a": "Targaryen"
+    },
+    {
+      "id": "fsh-s-5",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Kdo napsal knižní předlohu Hry o trůny?",
+      "a": "George R. R. Martin"
+    },
+    {
+      "id": "fsh-s-6",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Pod jakou přezdívkou vystupuje Walter White v Breaking Bad?",
+      "a": "Heisenberg"
+    },
+    {
+      "id": "fsh-s-7",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Kolik hlavních postav mají Přátelé?",
+      "a": "6"
+    },
+    {
+      "id": "fsh-s-8",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Jak se jmenuje kavárna, kde se scházejí Přátelé?",
+      "a": "Central Perk"
+    },
+    {
+      "id": "fsh-s-9",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Ve kterém městě žijí Simpsonovi?",
+      "a": "Springfield"
+    },
+    {
+      "id": "fsh-s-10",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Ze které země pochází seriál Squid Game?",
+      "a": "Jižní Korea"
+    },
+    {
+      "id": "fsh-s-11",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Ze které rodiny pochází Wednesday ze stejnojmenného seriálu?",
+      "a": "Addamsova rodina"
+    },
+    {
+      "id": "fsh-s-12",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Jak se jmenuje malý zelený tvor ze seriálu Mandalorian, kterému se přezdívá Baby Yoda?",
+      "a": "Grogu"
+    },
+    {
+      "id": "fsh-s-13",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Jak se jmenuje fyzik z Teorie velkého třesku, který říká „Bazinga!“?",
+      "a": "Sheldon Cooper"
+    },
+    {
+      "id": "fsh-s-14",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Jak se jmenuje papírenská firma ze seriálu The Office?",
+      "a": "Dunder Mifflin"
+    },
+    {
+      "id": "fsh-s-15",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Ve kterém anglickém městě se odehrává seriál Peaky Blinders?",
+      "a": "Birmingham"
+    },
+    {
+      "id": "fsh-s-16",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Který herec hrál Sherlocka v seriálu BBC Sherlock?",
+      "a": "Benedict Cumberbatch"
+    },
+    {
+      "id": "fsh-s-17",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Který herec hrál Geralta v prvních třech řadách seriálu Zaklínač?",
+      "a": "Henry Cavill"
+    },
+    {
+      "id": "fsh-s-18",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Který herec hraje Joela v seriálu The Last of Us?",
+      "a": "Pedro Pascal"
+    },
+    {
+      "id": "fsh-s-19",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Na které streamovací službě vychází Stranger Things?",
+      "a": "Netflix"
+    },
+    {
+      "id": "fsh-s-20",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Jak se jmenuje princezna z Říše pohádek ze seriálu Václava Vorlíčka?",
+      "a": "Arabela"
+    },
+    {
+      "id": "fsh-s-21",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Kdo je autorem Krtečka?",
+      "a": "Zdeněk Miler"
+    },
+    {
+      "id": "fsh-s-22",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Jak se jmenuje stroj času ze seriálu Pán času (Doctor Who)?",
+      "a": "TARDIS"
+    },
+    {
+      "id": "fsh-s-23",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Jak se jmenuje seriál o přeživších pádu letadla na tajemném ostrově?",
+      "a": "Ztraceni (Lost)"
+    },
+    {
+      "id": "fsh-s-24",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Z jaké země pochází seriál Papírový dům (La casa de papel)?",
+      "a": "Španělsko"
+    },
+    {
+      "id": "fsh-s-25",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Podle které videohry vznikl animovaný seriál Arcane?",
+      "a": "League of Legends"
+    },
+    {
+      "id": "fsh-s-26",
+      "type": "otazka",
+      "cat": "Seriály",
+      "q": "Jak se jmenuje rozvážková firma ze seriálu Futurama?",
+      "a": "Planet Express"
+    },
+    {
+      "id": "fsh-s-yn0",
+      "type": "anone",
+      "cat": "Seriály",
+      "q": "Je Hra o trůny seriál stanice HBO?",
+      "a": "ANO"
+    },
+    {
+      "id": "fsh-s-yn1",
+      "type": "anone",
+      "cat": "Seriály",
+      "q": "Mají Simpsonovi víc než 700 dílů?",
+      "a": "ANO"
+    },
+    {
+      "id": "fsh-s-yn2",
+      "type": "anone",
+      "cat": "Seriály",
+      "q": "Je Squid Game japonský seriál?",
+      "a": "NE – jihokorejský"
+    },
+    {
+      "id": "fsh-s-yn3",
+      "type": "anone",
+      "cat": "Seriály",
+      "q": "Učí Walter White v Breaking Bad fyziku?",
+      "a": "NE – chemii"
+    },
+    {
+      "id": "fsh-s-yn4",
+      "type": "anone",
+      "cat": "Seriály",
+      "q": "Je Rick ze seriálu Rick a Morty Mortyho dědeček?",
+      "a": "ANO"
+    },
+    {
+      "id": "fsh-s-yn5",
+      "type": "anone",
+      "cat": "Seriály",
+      "q": "Je německý seriál Dark původní seriál Netflixu?",
+      "a": "ANO"
+    },
+    {
+      "id": "fsh-h-0",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jak se jmenuje instalatér, maskot firmy Nintendo?",
+      "a": "Mario"
+    },
+    {
+      "id": "fsh-h-1",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jak se jmenuje Mariův bratr?",
+      "a": "Luigi"
+    },
+    {
+      "id": "fsh-h-2",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jak se jmenuje hlavní hrdina série The Legend of Zelda?",
+      "a": "Link"
+    },
+    {
+      "id": "fsh-h-3",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jaká je nejprodávanější videohra všech dob?",
+      "a": "Minecraft"
+    },
+    {
+      "id": "fsh-h-4",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jak se jmenuje zelený nepřítel v Minecraftu, který vybuchuje?",
+      "a": "Creeper"
+    },
+    {
+      "id": "fsh-h-5",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jak se jmenuje česká hra odehrávající se v Čechách roku 1403?",
+      "a": "Kingdom Come: Deliverance"
+    },
+    {
+      "id": "fsh-h-6",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jak se jmenuje hlavní hrdina hry Kingdom Come: Deliverance?",
+      "a": "Jindřich ze Skalice"
+    },
+    {
+      "id": "fsh-h-7",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Které české studio vytvořilo Kingdom Come: Deliverance?",
+      "a": "Warhorse Studios"
+    },
+    {
+      "id": "fsh-h-8",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Ve kterém fiktivním městě se odehrává první Mafia?",
+      "a": "Lost Heaven"
+    },
+    {
+      "id": "fsh-h-9",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Ve kterém fiktivním městě se odehrává GTA V?",
+      "a": "Los Santos"
+    },
+    {
+      "id": "fsh-h-10",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Které studio vyvíjí sérii Grand Theft Auto?",
+      "a": "Rockstar Games"
+    },
+    {
+      "id": "fsh-h-11",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jak se jmenuje herní režim, kde bojuje mnoho hráčů, dokud nezůstane poslední?",
+      "a": "Battle royale"
+    },
+    {
+      "id": "fsh-h-12",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Která firma vytvořila Fortnite?",
+      "a": "Epic Games"
+    },
+    {
+      "id": "fsh-h-13",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jak se jmenuje žlutý elektrický Pokémon?",
+      "a": "Pikachu"
+    },
+    {
+      "id": "fsh-h-14",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jak se v Among Us nazývá hráč, který tajně sabotuje posádku?",
+      "a": "Impostor (zrádce)"
+    },
+    {
+      "id": "fsh-h-15",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Které polské studio vytvořilo herní sérii Zaklínač?",
+      "a": "CD Projekt Red"
+    },
+    {
+      "id": "fsh-h-16",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jak se jmenuje hlavní hrdina série Zaklínač?",
+      "a": "Geralt z Rivie"
+    },
+    {
+      "id": "fsh-h-17",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jak se jmenuje hlavní postava herní série Halo?",
+      "a": "Master Chief"
+    },
+    {
+      "id": "fsh-h-18",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jaké zvíře je Sonic?",
+      "a": "Ježek"
+    },
+    {
+      "id": "fsh-h-19",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jak se jmenuje herní konzole firmy Sony?",
+      "a": "PlayStation"
+    },
+    {
+      "id": "fsh-h-20",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jak se jmenuje digitální obchod s hrami od firmy Valve?",
+      "a": "Steam"
+    },
+    {
+      "id": "fsh-h-21",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jaké dva týmy proti sobě hrají v Counter-Striku?",
+      "a": "Teroristé a protiteroristé"
+    },
+    {
+      "id": "fsh-h-22",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Které japonské studio vytvořilo Elden Ring a Dark Souls?",
+      "a": "FromSoftware"
+    },
+    {
+      "id": "fsh-h-23",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Co znamená zkratka RPG u her?",
+      "a": "Role-Playing Game (hra na hrdiny)"
+    },
+    {
+      "id": "fsh-h-24",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Do které herní série patří maskot Vault Boy?",
+      "a": "Fallout"
+    },
+    {
+      "id": "fsh-h-25",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Ve které herní sérii je hlavní hrdinkou archeoložka Lara Croft?",
+      "a": "Tomb Raider"
+    },
+    {
+      "id": "fsh-h-26",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Jak se jmenuje platforma, kde hráči tvoří vlastní hry a platí měnou Robux?",
+      "a": "Roblox"
+    },
+    {
+      "id": "fsh-h-27",
+      "type": "otazka",
+      "cat": "Videohry",
+      "q": "Která francouzská firma vydává sérii Assassin's Creed?",
+      "a": "Ubisoft"
+    },
+    {
+      "id": "fsh-h-yn0",
+      "type": "anone",
+      "cat": "Videohry",
+      "q": "Je Minecraft nejprodávanější videohrou všech dob?",
+      "a": "ANO"
+    },
+    {
+      "id": "fsh-h-yn1",
+      "type": "anone",
+      "cat": "Videohry",
+      "q": "Pochází Tetris z Japonska?",
+      "a": "NE – ze Sovětského svazu (Alexej Pažitnov)"
+    },
+    {
+      "id": "fsh-h-yn2",
+      "type": "anone",
+      "cat": "Videohry",
+      "q": "Je Pikachu ohnivý Pokémon?",
+      "a": "NE – je elektrický"
+    },
+    {
+      "id": "fsh-h-yn3",
+      "type": "anone",
+      "cat": "Videohry",
+      "q": "Vyrábí konzoli Xbox firma Sony?",
+      "a": "NE – Microsoft"
+    },
+    {
+      "id": "fsh-h-yn4",
+      "type": "anone",
+      "cat": "Videohry",
+      "q": "Vyšla první Mafia v roce 2002?",
+      "a": "ANO"
+    },
+    {
+      "id": "fsh-h-yn5",
+      "type": "anone",
+      "cat": "Videohry",
+      "q": "Je Kingdom Come: Deliverance hra českého studia?",
+      "a": "ANO"
+    }
+  ]
+}
