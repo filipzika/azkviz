@@ -90,7 +90,11 @@ const Spravce = (() => {
     const s = Otazky.status(), el = $('spStatus');
     let cls = 'ok', text;
     if (s.mode === 'nacitam') { cls = 'wait'; text = 'Načítám otázky ze složky otazky/…'; }
-    else if (s.mode === 'offline') {
+    else if (s.mode === 'web') {
+      cls = 'wait';
+      text = 'Otázky jsou načtené z webu (složka otazky/ na GitHubu) – tady jdou jen číst. Úpravy a import dělej ve hře spuštěné přes <b>spustit.bat</b>.'
+        + (s.error ? ` ⚠ ${esc(s.error)}` : '');
+    } else if (s.mode === 'offline') {
       cls = 'bad';
       text = 'Server neběží – otázky jsou jen pro čtení (kopie z minula). Pro úpravy a import spusť hru přes <b>spustit.bat</b>.';
     } else if (s.error) { cls = 'bad'; text = esc(s.error); }

@@ -20,8 +20,19 @@ Hra má **dvě okna**:
 
 > Pokud prohlížeč okno zablokuje, povol vyskakovací okna. Server potřebuje
 > [Python](https://www.python.org/downloads/) (místo `spustit.bat` lze i `python server.py`).
-> Hra jde otevřít i přímo přes `index.html`, ale pak otázky jen čte (kopie z posledního
-> spuštění se serverem) a nejdou upravovat ani importovat.
+
+### Bez instalace – GitHub Pages
+
+Hra běží i na **https://filipzika.github.io/azkviz/** – stačí otevřít v prohlížeči, nic se
+nespouští. Otázky načte ze složky `otazky/` na GitHubu, ale **jen pro čtení**: přidávat,
+upravovat a importovat otázky jde jen ve hře spuštěné přes `spustit.bat`. Po pushi se změny
+na Pages objeví zhruba do minuty.
+
+| Spuštění | Hrát | Upravovat a importovat otázky |
+|---|---|---|
+| `spustit.bat` | ✔ | ✔ (uloží se do souborů a na GitHub) |
+| GitHub Pages | ✔ | ✘ jen čtení |
+| dvojklik na `index.html` | ✔ (kopie otázek z posledního spuštění) | ✘ |
 
 Zvuky hraje okno projektoru – prohlížeč je povolí až po prvním kliknutí do toho okna.
 
@@ -119,7 +130,9 @@ na GitHub** (`git push`) – změny během pár sekund se spojí do jednoho comm
 ukazuje lišta nahoře ve Správě otázek. Když push selže (třeba bez internetu), změna zůstane
 uložená lokálně v gitu a odešle se s další změnou, případně ručně přes `git push`.
 
-Na jiném počítači stačí repozitář naklonovat (nebo `git pull`) a spustit `spustit.bat`.
+Soubor `otazky/seznam.json` je seznam souborů s otázkami pro GitHub Pages – server ho udržuje sám.
+Server při spuštění stáhne změny z GitHubu (`git pull`), takže otázky přidané jinde nepřepíše.
+Na jiném počítači stačí repozitář naklonovat a spustit `spustit.bat`.
 Soubory v `otazky/` jde upravovat i ručně – po uložení klikni ve Správě otázek na **⟳ Načíst znovu**.
 
 Seznam použitých otázek a nastavení si pamatuje prohlížeč (localStorage).

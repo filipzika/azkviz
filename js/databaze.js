@@ -3,14 +3,14 @@
    Zdrojem jsou soubory otazky/*.json (jedno téma = jeden soubor),
    které čte a zapisuje lokální server (server.py / spustit.bat).
    Server změny commitne a pošle na GitHub.
-   V prohlížeči je jen kopie pro případ, že server neběží – pak
-   jdou otázky jen číst, ne upravovat.
+   Na statickém webu (GitHub Pages) se soubory jen čtou podle
+   otazky/seznam.json. Bez obojího zůstane kopie z prohlížeče.
    ========================================================== */
 const Otazky = (() => {
   const CACHE = 'azkviz-otazky-cache';
   const TYPES = { otazka: 'Běžná', anone: 'ANO / NE' };
   let list = [];                 // [{ id, name, file, questions }]
-  let mode = 'nacitam';          // 'nacitam' | 'server' | 'offline'
+  let mode = 'nacitam';          // 'nacitam' | 'server' | 'web' (jen čtení) | 'offline'
   let git = null;                // stav ukládání na GitHub ze serveru
   let error = '';                // poslední chyba zápisu
   let pending = 0;               // rozběhnuté zápisy
@@ -29,22 +29,57 @@ const Otazky = (() => {
   }
   function toCache() { try { localStorage.setItem(CACHE, JSON.stringify(list)); } catch {} }
 
+  const toThemes = soubory => soubory.filter(s => s.data && Array.isArray(s.data.questions)).map(s => ({
+    id: s.data.id || s.soubor.replace(/\.json$/, ''),
+    name: s.data.name || s.soubor,
+    file: s.soubor,
+    questions: s.data.questions,
+  }));
+  const brokenMsg = soubory => {
+    const b = soubory.filter(s => !s.data || !Array.isArray(s.data.questions)).map(s => s.soubor);
+    return b.length ? `Nepodařilo se načíst: ${b.join(', ')}` : '';
+  };
+
+  // 1) lokální server (spustit.bat) – čtení i zápis
+  async function loadServer() {
+    const r = await fetch('api/otazky', { cache: 'no-store' });
+    if (!r.ok || !(r.headers.get('content-type') || '').includes('json')) throw new Error(r.status);
+    const data = await r.json();
+    list = toThemes(data.soubory); error = brokenMsg(data.soubory); git = data.git;
+  }
+
+  // 2) statický web (GitHub Pages apod.) – jen čtení souborů otazky/*.json
+  async function loadStatic() {
+    const ok = f => /^[a-z0-9][a-z0-9-]*\.json$/.test(f) && f !== 'seznam.json';
+    let files = [];
+    try { const r = await fetch('otazky/seznam.json', { cache: 'no-store' }); if (r.ok) files = await r.json(); } catch {}
+    // na github.io se složka projde i přes GitHub API (najde i soubory nahrané přes web)
+    const gh = location.hostname.match(/^([^.]+)\.github\.io$/i);
+    const repo = location.pathname.split('/').filter(Boolean)[0];
+    if (gh && repo) {
+      try {
+        const r = await fetch(`https://api.github.com/repos/${gh[1]}/${repo}/contents/otazky`);
+        if (r.ok) files = [...files, ...(await r.json()).map(f => f.name)];
+      } catch {}
+    }
+    files = [...new Set(files)].filter(ok).sort();
+    if (!files.length) throw new Error('Žádné soubory s otázkami.');
+    const soubory = await Promise.all(files.map(async soubor => {
+      try { const r = await fetch('otazky/' + soubor, { cache: 'no-store' }); return { soubor, data: r.ok ? await r.json() : null }; }
+      catch { return { soubor, data: null }; }
+    }));
+    const themesFound = toThemes(soubory);
+    if (!themesFound.length) throw new Error('Žádné otázky.');
+    list = themesFound; error = brokenMsg(soubory); git = null;
+  }
+
   async function reload() {
     if (!canServe) { mode = 'offline'; return notify(); }
-    try {
-      const r = await fetch('api/otazky', { cache: 'no-store' });
-      if (!r.ok) throw new Error(r.status);
-      const data = await r.json();
-      list = data.soubory.filter(s => s.data && Array.isArray(s.data.questions)).map(s => ({
-        id: s.data.id || s.soubor.replace(/\.json$/, ''),
-        name: s.data.name || s.soubor,
-        file: s.soubor,
-        questions: s.data.questions,
-      }));
-      const broken = data.soubory.filter(s => s.chyba).map(s => s.soubor);
-      error = broken.length ? `Nepodařilo se načíst: ${broken.join(', ')}` : '';
-      git = data.git; mode = 'server'; toCache();
-    } catch { mode = 'offline'; }
+    try { await loadServer(); mode = 'server'; toCache(); }
+    catch {
+      try { await loadStatic(); mode = 'web'; toCache(); }
+      catch { mode = 'offline'; }
+    }
     notify();
   }
 
@@ -84,7 +119,7 @@ const Otazky = (() => {
     return true;
   }
   function uniqueFile(base) {
-    const used = new Set(list.map(t => t.file));
+    const used = new Set([...list.map(t => t.file), 'seznam.json']);
     let name = `${slug(base)}.json`, n = 2;
     while (used.has(name)) name = `${slug(base)}-${n++}.json`;
     return name;

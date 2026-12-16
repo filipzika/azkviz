@@ -23,6 +23,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 QDIR = os.path.join(ROOT, "otazky")
 NAME_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,80}\.json$")
 SYNC_DELAY = 5  # s – změny během této doby se spojí do jednoho commitu
+MANIFEST = "seznam.json"  # seznam souborů s otázkami pro GitHub Pages
 
 
 # ---------------------------------------------------------- git
@@ -59,13 +60,18 @@ class GitSync:
             if self.git("diff", "--cached", "--quiet", "--", "otazky").returncode == 0:
                 self.set("ok", "Na GitHubu je aktuální verze.")
                 return
-            msg = "Otázky: " + ", ".join(n[:-5] for n in names) if names else "Otázky: úpravy"
+            names = [n for n in names if n != MANIFEST]
+            msg = "Otázky: " + ", ".join(n[:-5] for n in names) if names else "Otázky: seznam souborů"
             r = self.git("commit", "-m", msg, "--", "otazky")
             if r.returncode != 0:
                 self.set("chyba", "Commit selhal: " + (r.stderr or r.stdout).strip()[:300])
                 return
             self.set("ceka", "Uloženo do gitu, odesílám na GitHub…")
             r = self.git("push")
+            if r.returncode != 0:
+                # na GitHubu mezitím přibyly změny (třeba nahrané přes web) → stáhnout a zkusit znovu
+                self.git("pull", "--rebase", "--autostash")
+                r = self.git("push")
             if r.returncode != 0:
                 self.set("chyba", "Uloženo jen lokálně, push na GitHub selhal: " + r.stderr.strip()[:300])
             else:
@@ -79,6 +85,28 @@ class GitSync:
 
 
 SYNC = GitSync()
+
+
+def question_files():
+    if not os.path.isdir(QDIR):
+        return []
+    return sorted(n for n in os.listdir(QDIR) if NAME_RE.match(n) and n != MANIFEST)
+
+
+def write_manifest():
+    """otazky/seznam.json – seznam souborů pro statický web (GitHub Pages). Vrací True, když se změnil."""
+    os.makedirs(QDIR, exist_ok=True)
+    path = os.path.join(QDIR, MANIFEST)
+    text = json.dumps(question_files(), ensure_ascii=False, indent=2) + "\n"
+    try:
+        with open(path, encoding="utf-8") as f:
+            if f.read() == text:
+                return False
+    except OSError:
+        pass
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    return True
 
 
 # ---------------------------------------------------------- HTTP
@@ -104,15 +132,13 @@ class Handler(SimpleHTTPRequestHandler):
 
     def file_name(self):
         name = unquote(urlparse(self.path).path[len("/api/otazky/"):])
-        return name if NAME_RE.match(name) else None
+        return name if NAME_RE.match(name) and name != MANIFEST else None
 
     def do_GET(self):
         path = urlparse(self.path).path
         if path == "/api/otazky":
             out = []
-            for name in sorted(os.listdir(QDIR)) if os.path.isdir(QDIR) else []:
-                if not NAME_RE.match(name):
-                    continue
+            for name in question_files():
                 try:
                     with open(os.path.join(QDIR, name), encoding="utf-8") as f:
                         out.append({"soubor": name, "data": json.load(f)})
@@ -139,6 +165,7 @@ class Handler(SimpleHTTPRequestHandler):
             json.dump(data, f, ensure_ascii=False, indent=2)
             f.write("\n")
         os.replace(tmp, os.path.join(QDIR, name))
+        write_manifest()
         SYNC.touch(name)
         self.send_json({"ok": True, "git": SYNC.state})
 
@@ -149,6 +176,7 @@ class Handler(SimpleHTTPRequestHandler):
         path = os.path.join(QDIR, name)
         if os.path.exists(path):
             os.remove(path)
+            write_manifest()
             SYNC.touch(name)
         self.send_json({"ok": True, "git": SYNC.state})
 
@@ -162,6 +190,14 @@ def main():
         if not no_browser:
             webbrowser.open(f"http://localhost:{PORT}/")
         return
+    if SYNC.enabled:  # stáhnout otázky přidané jinde (jiný počítač, nahrání přes web)
+        try:
+            r = SYNC.git("pull", "--ff-only")
+            print("[git] " + ("Otázky staženy z GitHubu." if r.returncode == 0 else "Stažení z GitHubu se nepovedlo, pokračuji s lokální verzí."))
+        except FileNotFoundError:
+            pass
+    if write_manifest():
+        SYNC.touch(MANIFEST)
     print(f"Hexkvíz běží na http://localhost:{PORT}/  (ukončení: Ctrl+C nebo zavřít okno)")
     if not no_browser:
         webbrowser.open(f"http://localhost:{PORT}/")
